@@ -25,6 +25,6 @@ public interface DmpFeignClient {
      * @return
      */
     @PostMapping("/pointDefiner/listPointDefiner")
-    DmpResult<JSONArray> loadPointDefinerFeign(@RequestBody DmpInParam param);
+    DmpResult<JSONArray> listPointDefiner(@RequestBody DmpInParam param);
 
 }
