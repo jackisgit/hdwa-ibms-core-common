@@ -23,6 +23,17 @@ public class DmpInParam {
      */
     private String projectId;
 
+
+    /**
+     * id
+     */
+    private String id;
+
+    /**
+     * ibms
+     */
+    private boolean ibms;
+
     /**
      * 条件
      */

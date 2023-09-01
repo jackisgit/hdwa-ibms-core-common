@@ -7,24 +7,131 @@ import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
-@FeignClient(name = "hdwa-ibms-dmp")
+/**
+ * @author abao
+ * @since 2023/8/31
+ * DMP静态数据服务接口服务
+ */
+@FeignClient(name = "hdwa-ibms-dmp-abao")
 public interface DmpFeignClient {
 
     /**
      * 查询类型定义数据列表
-     * @param param
-     * @return
+     *
+     * @param param DmpInParam
+     * @return DmpResult<T>
+     * @属性说明 <p>"groupCode"：可选</p>
+     * <p>"projectId"：必传</p>
+     * <p>"condition"：必传，可为空jsonObject</p>
+     * <p>"ibms":true：可选，表示是否查询IBMS数据</p>
+     * @参数示例 {
+     * "groupCode": "WD",
+     * "projectId": "Pj1101050001",
+     * "condition": {
+     * "ibms":true,
+     * "ibmsSceneCode": "lzqk",
+     * "ibmsClassCode": "lixinji"
+     * }
+     * }
      */
     @PostMapping("/classDefiner/listClassDefinerFeign")
     DmpResult<JSONArray> listClassDefinerFeign(@RequestBody DmpInParam param);
 
 
     /**
-     * 查询点位定义数据列表
-     * @param param
-     * @return
+     * 根据classCode类型编码查询类型定义数据
+     *
+     * @param param DmpInParam
+     * @return DmpResult
+     * @属性说明 <p>"groupCode"：可选</p>
+     * <p>"projectId"：必传</p>
+     * <p>"ibms":true：可选，表示是否查询IBMS数据</p>
+     * <p>"classCode"：必传</p>
      */
-    @PostMapping("/pointDefiner/listPointDefiner")
-    DmpResult<JSONArray> listPointDefiner(@RequestBody DmpInParam param);
+    @PostMapping("/classDefiner/getClassDefinerByCodeFeign")
+    DmpResult getClassDefinerByCodeFeign(@RequestBody DmpInParam param);
+
+
+    /**
+     * 查询点位定义数据列表
+     *
+     * @param param DmpInParam
+     * @return DmpResult<T>
+     * @属性说明 <p>"groupCode"：可选</p>
+     * <p>"projectId"：必传</p>
+     * <p>"condition"：必传，可为空jsonObject</p>
+     * @参数示例 {
+     * {
+     * "groupCode":"WD",
+     * "projectId":"Pj2102110210",
+     * "condition": {
+     * "classCode": "ACCCCC",
+     * "ibmsSceneCode":"lzqk",
+     * "ibmsClassCode":"lixinji"
+     * }
+     * }
+     */
+    @PostMapping("/pointDefiner/listPointDefinerFeign")
+    DmpResult<JSONArray> listPointDefinerFeign(@RequestBody DmpInParam param);
+
+
+    /**
+     * 查询对象数据列表
+     *
+     * @param param DmpInParam
+     * @return DmpResult<T>
+     * @属性说明 <p>"groupCode"：可选</p>
+     * <p>"projectId"：必传</p>
+     * <p>"condition"：必传</p>
+     * <p>"criteria"：必传，必须包含其它条件</p>
+     * @参数示例 {
+     * {
+     * "groupCode": "WD",
+     * "projectId": "Pj1101050001",
+     * "condition": {
+     * "criteria": {
+     * "classCode": "ACCC"
+     * }
+     * }
+     * }
+     */
+    @PostMapping("/objectData/listObjectDataFeign")
+    DmpResult<JSONArray> listObjectDataFeign(@RequestBody DmpInParam param);
+
+    /**
+     * 根据id查询对象数据
+     *
+     * @param param DmpInParam
+     * @return DmpResult
+     * @属性说明 <p>"groupCode"：可选</p>
+     * <p>"projectId"：必传</p>
+     * <p>"id"：必传</p>
+     */
+    @PostMapping("/objectData/getObjectDataByIdFeign")
+    DmpResult getObjectDataByIdFeign(@RequestBody DmpInParam param);
+
+    /**
+     * 查询关系数据列表
+     *
+     * @param param DmpInParam
+     * @return DmpResult<T>
+     * @属性说明 <p>"groupCode"：可选</p>
+     * <p>"projectId"：必传</p>
+     * <p>"condition"：必传</p>
+     * <p>"criteria"：必传，必须包含其它条件</p>
+     * @参数示例 {
+     * {
+     * "groupCode": "WD",
+     * "projectId": "Pj4401830001",
+     * "condition": {
+     * "criteria": {
+     * "relCode": "Eq2Sp",
+     * "graphCode": "MechInArch"
+     * }
+     * }
+     * }
+     */
+    @PostMapping("/relation/listRelationDataFeign")
+    DmpResult<JSONArray> listRelationDataFeign(@RequestBody DmpInParam param);
 
 }
