@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RequestBody;
  * @since 2023/8/31
  * DMP静态数据服务接口服务
  */
-@FeignClient(name = "hdwa-ibms-dmp-abao")
+@FeignClient(name = "hdwa-ibms-dmp")
 public interface DmpFeignClient {
 
     /**
