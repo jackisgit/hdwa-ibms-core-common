@@ -82,6 +82,7 @@ public interface DmpFeignClient {
      * @return DmpResult<T>
      * @属性说明 <p>"groupCode"：可选</p>
      * <p>"projectId"：必传</p>
+     * <p>"ids"：可选，根据对象id批量查询</p>
      * <p>"condition"：必传</p>
      * <p>"criteria"：必传，必须包含其它条件</p>
      * @参数示例 {
@@ -109,6 +110,19 @@ public interface DmpFeignClient {
      */
     @PostMapping("/objectData/getObjectDataByIdFeign")
     DmpResult getObjectDataByIdFeign(@RequestBody DmpInParam param);
+
+
+    /**
+     * 根据id数组批量查询对象数据
+     *
+     * @param param DmpInParam
+     * @return DmpResult
+     * @属性说明 <p>"groupCode"：可选</p>
+     * <p>"projectId"：必传</p>
+     * <p>"ids"：["id1"]必传</p>
+     */
+    @PostMapping("/objectData/listObjectDataByIdsFeign")
+    DmpResult<JSONArray> listObjectDataByIdsFeign(@RequestBody DmpInParam param);
 
     /**
      * 查询关系数据列表

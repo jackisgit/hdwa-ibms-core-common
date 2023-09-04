@@ -30,6 +30,11 @@ public class DmpInParam {
     private String id;
 
     /**
+     * ids 数组
+     */
+    private String[] ids;
+
+    /**
      * ibms
      */
     private boolean ibms;
