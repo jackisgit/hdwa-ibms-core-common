@@ -260,5 +260,9 @@ public class RequestUrlConstant {
      */
     public static final String GET_ROLE_NAME = "getRoleName";
 
+    /*
+     * 查询日出日落
+     */
+    public final static String QUERY_SUNRISE_SET = "/Spring/MVC/entrance/unifier/SunRiseAndSet";
 
 }

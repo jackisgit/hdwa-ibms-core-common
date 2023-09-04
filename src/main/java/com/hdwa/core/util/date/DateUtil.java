@@ -30,11 +30,11 @@ public class DateUtil {
         return timestamp;
     }
 
-    public static void main(String[] args) {
-        System.out.println(DateUtil.TimestampToDate(1555053010000L));
-        System.out.println(LocalDateTime.now());
-        System.out.println(new Date());
-        System.out.println(DateUtil.DateToTimestamp(new Date()));
-    }
+//    public static void main(String[] args) {
+//        System.out.println(DateUtil.TimestampToDate(1555053010000L));
+//        System.out.println(LocalDateTime.now());
+//        System.out.println(new Date());
+//        System.out.println(DateUtil.DateToTimestamp(new Date()));
+//    }
 
 }
