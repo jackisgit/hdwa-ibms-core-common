@@ -20,6 +20,6 @@ import javax.validation.Valid;
 public interface ControlFeignClient {
 
     @PostMapping("/control/core/workCalendarDate/list")
-    JsonResult queryByType(@RequestBody @Valid WorkCalendarParam param);
+    JsonResult queryWorkCalendarDateList(@RequestBody @Valid WorkCalendarParam param);
 
 }

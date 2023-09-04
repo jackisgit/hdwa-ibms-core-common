@@ -17,8 +17,8 @@ import java.io.Serializable;
 @Data
 public class BaseParam implements Serializable {
 
-    @ApiModelProperty("项目id")
     @NotBlank(message = "项目id不允许为空")
+    @ApiModelProperty(value = "项目id", required = true)
     private String projectId;
 
 }
