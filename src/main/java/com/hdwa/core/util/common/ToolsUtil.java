@@ -6,6 +6,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
 
+import com.alibaba.fastjson.JSONObject;
+import net.sourceforge.pinyin4j.PinyinHelper;
 import org.apache.commons.lang3.StringUtils;
 
 /**
@@ -199,5 +201,27 @@ public class ToolsUtil {
 		String regex = "^(?![0-9]+$)(?![a-zA-Z]+$)[0-9A-Za-z]{10}$";
 		return vsn.matches(regex);
 	}
-	
+
+	/**
+	 * 首字母排序功能
+	 */
+	public static List<JSONObject> sortFirst(List<JSONObject> objectInfoDTOS) {
+		objectInfoDTOS.sort((v1, v2) -> {
+			char[] chars1 = null;
+			char[] chars2 = null;
+			chars1 = v1.getString("id").toCharArray();
+			chars2 = v2.getString("id").toCharArray();
+			String c1 = Character.toString(chars1[0]);
+			String c2 = Character.toString(chars2[0]);
+			if (Character.toString(chars1[0]).matches("[\\u4E00-\\u9FA5]+")) {
+				c1 = PinyinHelper.toHanyuPinyinStringArray(chars1[0])[0];
+			}
+			if (Character.toString(chars2[0]).matches("[\\u4E00-\\u9FA5]+")) {
+				c2 = PinyinHelper.toHanyuPinyinStringArray(chars2[0])[0];
+			}
+			return c1.compareTo(c2);
+		});
+		return objectInfoDTOS;
+	}
+
 }

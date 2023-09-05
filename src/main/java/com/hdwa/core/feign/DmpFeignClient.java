@@ -20,7 +20,7 @@ public interface DmpFeignClient {
      *
      * @param param DmpInParam
      * @return DmpResult<T>
-     * @属性说明 <p>"groupCode"：可选</p>
+     * @参数说明 <p>"groupCode"：可选</p>
      * <p>"projectId"：必传</p>
      * <p>"condition"：必传，可为空jsonObject</p>
      * <p>"ibms":true：可选，表示是否查询IBMS数据</p>
@@ -43,7 +43,7 @@ public interface DmpFeignClient {
      *
      * @param param DmpInParam
      * @return DmpResult
-     * @属性说明 <p>"groupCode"：可选</p>
+     * @参数说明 <p>"groupCode"：可选</p>
      * <p>"projectId"：必传</p>
      * <p>"ibms":true：可选，表示是否查询IBMS数据</p>
      * <p>"classCode"：必传</p>
@@ -57,7 +57,7 @@ public interface DmpFeignClient {
      *
      * @param param DmpInParam
      * @return DmpResult<T>
-     * @属性说明 <p>"groupCode"：可选</p>
+     * @参数说明 <p>"groupCode"：可选</p>
      * <p>"projectId"：必传</p>
      * <p>"condition"：必传，可为空jsonObject</p>
      * @参数示例 {
@@ -80,7 +80,7 @@ public interface DmpFeignClient {
      *
      * @param param DmpInParam
      * @return DmpResult<T>
-     * @属性说明 <p>"groupCode"：可选</p>
+     * @参数说明 <p>"groupCode"：可选</p>
      * <p>"projectId"：必传</p>
      * <p>"condition"：必传</p>
      * <p>"criteria"：必传，必须包含其它条件</p>
@@ -103,19 +103,57 @@ public interface DmpFeignClient {
      *
      * @param param DmpInParam
      * @return DmpResult
-     * @属性说明 <p>"groupCode"：可选</p>
+     * @参数说明 <p>"groupCode"：可选</p>
      * <p>"projectId"：必传</p>
      * <p>"id"：必传</p>
      */
     @PostMapping("/objectData/getObjectDataByIdFeign")
     DmpResult getObjectDataByIdFeign(@RequestBody DmpInParam param);
 
+
+    /**
+     * 根据id数组批量查询对象数据
+     *
+     * @param param DmpInParam
+     * @return DmpResult
+     * @参数说明 <p>"groupCode"：可选</p>
+     * <p>"projectId"：必传</p>
+     * <p>"ids"：["id1"]必传</p>
+     */
+    @PostMapping("/objectData/listObjectDataByIdsFeign")
+    DmpResult<JSONArray> listObjectDataByIdsFeign(@RequestBody DmpInParam param);
+
+
+    /**
+     * 根据关系查询对象
+     *
+     * @param param DmpInParam
+     * @return DmpResult<T>
+     * @参数说明 <p>"groupCode"：可选</p>
+     * <p>"projectId"：必传</p>
+     * <p>"condition"：必传</p>
+     * <p>"criteria"：必传，必须包含其它条件</p>
+     * @参数示例 {
+     * "groupCode": "WD",
+     * "projectId": "Pj2102110210",
+     * "condition": {
+     * "criteria": {
+     * "relCode": "Eq2Sp",
+     * "objTo": "Sp2102110210080bfb5f553443a1800d330a5b3f8f39"
+     * }
+     * }
+     * }
+     */
+    @PostMapping("/objectData/listObjectDataByRelationFeign")
+    DmpResult<JSONArray> listObjectDataByRelationFeign(@RequestBody DmpInParam param);
+
+
     /**
      * 查询关系数据列表
      *
      * @param param DmpInParam
      * @return DmpResult<T>
-     * @属性说明 <p>"groupCode"：可选</p>
+     * @参数说明 <p>"groupCode"：可选</p>
      * <p>"projectId"：必传</p>
      * <p>"condition"：必传</p>
      * <p>"criteria"：必传，必须包含其它条件</p>
