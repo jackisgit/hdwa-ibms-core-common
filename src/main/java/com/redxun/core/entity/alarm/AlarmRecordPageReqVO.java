@@ -1,4 +1,4 @@
-package com.hdwa.core.entity.alarm;
+package com.redxun.core.entity.alarm;
 
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;

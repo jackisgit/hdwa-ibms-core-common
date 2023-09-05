@@ -1,4 +1,4 @@
-package com.hdwa.core.entity.alarm;
+package com.redxun.core.entity.alarm;
 
 import com.alibaba.fastjson.JSONObject;
 import io.swagger.annotations.ApiModel;

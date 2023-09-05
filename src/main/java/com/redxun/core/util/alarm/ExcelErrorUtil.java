@@ -1,4 +1,4 @@
-package com.hdwa.core.util.alarm;
+package com.redxun.core.util.alarm;
 
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;

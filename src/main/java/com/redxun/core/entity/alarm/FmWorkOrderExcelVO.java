@@ -1,4 +1,4 @@
-package com.hdwa.core.entity.alarm;
+package com.redxun.core.entity.alarm;
 
 import com.alibaba.excel.annotation.ExcelIgnore;
 import com.alibaba.excel.annotation.ExcelProperty;

@@ -1,4 +1,4 @@
-package com.hdwa.core.util.alarm;
+package com.redxun.core.util.alarm;
 
 import com.dyuproject.protostuff.LinkedBuffer;
 import com.dyuproject.protostuff.ProtostuffIOUtil;

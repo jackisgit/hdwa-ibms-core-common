@@ -1,4 +1,4 @@
-package com.hdwa.core.util.alarm;
+package com.redxun.core.util.alarm;
 
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.BeanWrapper;

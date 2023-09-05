@@ -1,4 +1,4 @@
-package com.hdwa.core.util.alarm;
+package com.redxun.core.util.alarm;
 
 import cn.hutool.core.util.StrUtil;
 import com.alibaba.fastjson.JSON;
