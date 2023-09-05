@@ -23,6 +23,9 @@ public class WorkCalendarParam extends BaseParam {
     @ApiModelProperty(value = "字典类型")
     private String dictType;
 
+    @ApiModelProperty(value = "字典编码")
+    private String dictCode;
+
     @NotBlank(message = "工作历起始日期不允许为空")
     @ApiModelProperty(value = "工作历起始日期yyyyMMdd", required = true)
     private String workDateStart;
