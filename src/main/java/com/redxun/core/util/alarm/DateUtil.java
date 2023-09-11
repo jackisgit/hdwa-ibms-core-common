@@ -8,6 +8,7 @@ import java.text.DateFormat;
 import java.text.ParsePosition;
 import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.Date;
@@ -65,13 +66,13 @@ public class DateUtil {
         if (null != date && !StrUtil.isBlank(format)) {
             SimpleDateFormat sdf = new SimpleDateFormat(format);
             if (date instanceof DateTime) {
-                TimeZone timeZone = ((DateTime)date).toCalendar().getTimeZone();
+                TimeZone timeZone = ((DateTime) date).toCalendar().getTimeZone();
                 if (null != timeZone) {
                     sdf.setTimeZone(timeZone);
                 }
             }
 
-            return format((Date)date, (DateFormat)sdf);
+            return format((Date) date, (DateFormat) sdf);
         } else {
             return null;
         }
@@ -119,10 +120,65 @@ public class DateUtil {
         long days = diffMS / dayMSRate;
         //获取时
         long hours = diffMS % dayMSRate / hourMSRate;
-        double hour = hours/2.4;
+        double hour = hours / 2.4;
         BigDecimal b = new BigDecimal(hour * 0.1);
         double hour1 = b.setScale(1, BigDecimal.ROUND_HALF_UP).doubleValue();
         return days + hour1;
+    }
+
+    /**
+     * 获取间隔秒数
+     *
+     * @param startTime
+     * @param endTime
+     * @return
+     */
+    public static long betweenTwoTimeSecond(String startTime, String endTime) {
+        return betweenTwoTime(startTime, endTime, ChronoUnit.SECONDS);
+    }
+
+    /**
+     * 获取间隔时间
+     *
+     * @param startTime
+     * @param endTime
+     * @return
+     */
+    public static long betweenTwoTime(String startTime, String endTime, ChronoUnit field) {
+        return betweenTwoTime(parse(startTime), parse(endTime), field);
+    }
+
+    public static LocalDateTime parse(String dateStr) {
+        return LocalDateTime.parse(dateStr, FORMATTER);
+    }
+
+    public static Date parseDate(String dateStr) {
+        return localDateTime2Date(LocalDateTime.parse(dateStr, FORMATTER));
+    }
+
+    /**
+     * LocalDateTime类型转为Date
+     *
+     * @param localDateTime LocalDateTime object
+     * @return Date object
+     */
+    public static Date localDateTime2Date(LocalDateTime localDateTime) {
+        return Date.from(localDateTime.atZone(ZoneId.systemDefault()).toInstant());
+    }
+
+    public static String format(LocalDateTime time) {
+        return time.format(FORMATTER);
+    }
+
+    public static String formatDate(Date date) {
+        return format(date2LocalDateTime(date));
+    }
+
+    /**
+     * Date转换为LocalDateTime
+     */
+    public static LocalDateTime date2LocalDateTime(Date date) {
+        return LocalDateTime.ofInstant(date.toInstant(), ZoneId.systemDefault());
     }
 
     public static void main(String[] args) {
