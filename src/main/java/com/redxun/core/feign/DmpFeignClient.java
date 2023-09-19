@@ -181,7 +181,7 @@ public interface DmpFeignClient {
      * @参数说明 <p>"groupCode"：可选</p>
      * <p>"projectId"：必传</p>
      */
-    @PostMapping("/message/sendSdkPullDataMgs")
-    DmpResult sendSdkPullDataMgs(@RequestBody DmpInParam param);
+    @PostMapping("/message/sendSdkPullDataMgsFeign")
+    DmpResult sendSdkPullDataMgsFeign(@RequestBody DmpInParam param);
 
 }
