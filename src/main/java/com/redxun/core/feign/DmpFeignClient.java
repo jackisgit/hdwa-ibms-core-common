@@ -172,4 +172,16 @@ public interface DmpFeignClient {
     @PostMapping("/relation/listRelationDataFeign")
     DmpResult<JSONArray> listRelationDataFeign(@RequestBody DmpInParam param);
 
+
+    /**
+     * 消息通知，目前仅提供给monitor，修改完逻辑编组数据后，调用此接口给边端sdk发消息通知下载最新数据
+     *
+     * @param param DmpInParam
+     * @return DmpResult
+     * @参数说明 <p>"groupCode"：可选</p>
+     * <p>"projectId"：必传</p>
+     */
+    @PostMapping("/message/sendSdkPullDataMgsFeign")
+    DmpResult sendSdkPullDataMgsFeign(@RequestBody DmpInParam param);
+
 }
