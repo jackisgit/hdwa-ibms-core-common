@@ -1,4 +1,4 @@
-package com.redxun.core.entity.alarm;
+package com.redxun.core.entity.alarm.request;
 
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;

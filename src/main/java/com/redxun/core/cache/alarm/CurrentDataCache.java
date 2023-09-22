@@ -7,7 +7,7 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public class CurrentDataCache {
 
-    private static final ConcurrentHashMap<String, Double> latestIOTDataMap = new ConcurrentHashMap<>();
+    public static final ConcurrentHashMap<String, Double> latestIOTDataMap = new ConcurrentHashMap<>();
 
     /**
      * 获取设备实时数据

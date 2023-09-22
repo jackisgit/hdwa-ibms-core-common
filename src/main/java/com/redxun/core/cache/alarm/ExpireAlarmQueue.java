@@ -11,14 +11,14 @@ import java.util.concurrent.LinkedBlockingQueue;
  **/
 public class ExpireAlarmQueue {
     //队列大小
-    static final int QUEUE_MAX_SIZE = 20000;
+    public static final int QUEUE_MAX_SIZE = 20000;
 
-    static BlockingQueue<ExpireAlarmMessageVO> blockingQueue = new LinkedBlockingQueue<ExpireAlarmMessageVO>(QUEUE_MAX_SIZE);
+    public static BlockingQueue<ExpireAlarmMessageVO> blockingQueue = new LinkedBlockingQueue<ExpireAlarmMessageVO>(QUEUE_MAX_SIZE);
 
     /**
      * 私有的默认构造子，保证外界无法直接实例化
      */
-    private ExpireAlarmQueue() {
+    public ExpireAlarmQueue() {
     }
 
     //单例队列

@@ -1,5 +1,6 @@
-package com.redxun.core.entity.alarm;
+package com.redxun.core.entity.alarm.response;
 
+import com.redxun.core.entity.alarm.ConditionVO;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;

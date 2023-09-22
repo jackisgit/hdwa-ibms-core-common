@@ -1,9 +1,9 @@
 package com.redxun.core.util.alarm;
 
 import cn.hutool.core.util.StrUtil;
-import com.redxun.core.entity.alarm.AlarmRecordCountReqVO;
-import com.redxun.core.entity.alarm.AlarmRecordHistoryPageParamReqVO;
-import com.redxun.core.entity.alarm.AlarmRecordPageReqVO;
+import com.redxun.core.entity.alarm.request.AlarmRecordCountReqVO;
+import com.redxun.core.entity.alarm.request.AlarmRecordHistoryPageParamReqVO;
+import com.redxun.core.entity.alarm.request.AlarmRecordPageReqVO;
 import org.elasticsearch.index.query.BoolQueryBuilder;
 import org.elasticsearch.index.query.QueryBuilders;
 

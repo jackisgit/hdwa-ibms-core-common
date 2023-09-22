@@ -26,16 +26,16 @@ public class AlarmInfoCache {
      * 报警定义  <报警定义标识，报警时间状态>
      * 报警定义标识默认为：报警编码-报警对象id
      */
-    private static ConcurrentHashMap<String, AlarmStateVO> alarmStateMap = new ConcurrentHashMap<>(1024);
+    public static ConcurrentHashMap<String, AlarmStateVO> alarmStateMap = new ConcurrentHashMap<>(1024);
     /**
      * 报警定义  <报警定义标识，报警定义详情>
      * 报警定义标识默认为：报警编码-报警对象id
      */
-    private static ConcurrentHashMap<String, AlarmDefineVO> alarmDefineMap = new ConcurrentHashMap<>(1024);
+    public static ConcurrentHashMap<String, AlarmDefineVO> alarmDefineMap = new ConcurrentHashMap<>(1024);
     /**
      * 信息点-报警定义 <表号-功能号，[报警定义1,报警定义2]>
      */
-    private static ConcurrentHashMap<String, List<AlarmDefineVO>> infoAlarmMap = new ConcurrentHashMap<>(1024);
+    public static ConcurrentHashMap<String, List<AlarmDefineVO>> infoAlarmMap = new ConcurrentHashMap<>(1024);
 
     /**
      * 获取报警定义id, 中台报警定义ID没有实际意义，根据objId-itemId拼接作为唯一标识
@@ -218,7 +218,7 @@ public class AlarmInfoCache {
     /**
      * 拼接表号-功能号为一个key
      */
-    private static String getKey(String meterId, String funcId) {
+    public static String getKey(String meterId, String funcId) {
         return meterId + "-" + funcId;
     }
 }
