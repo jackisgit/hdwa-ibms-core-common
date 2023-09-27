@@ -197,4 +197,16 @@ public interface DmpFeignClient {
     @PostMapping("/objectData/listLightingCircuitByIdsFeign")
     DmpResult<JSONArray> listLightingCircuitByIdsFeign(@RequestBody DmpInParam param);
 
+    /**
+     * 根据类型查询所有照明回路数据
+     *
+     * @param param DmpInParam
+     * @return DmpResult
+     * @参数说明 <p>"groupCode"：可选</p>
+     * <p>"projectId"：必传</p>
+     * <p>"type"：必传（0公共照明 1夜景照明）</p>
+     */
+    @PostMapping("/objectData/listLightingCircuitByTypeFeign")
+    DmpResult<JSONArray> listLightingCircuitByTypeFeign(@RequestBody DmpInParam param);
+
 }
