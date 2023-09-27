@@ -2,10 +2,10 @@ package com.redxun.core.feign;
 
 import com.alibaba.fastjson.JSONArray;
 import com.redxun.core.entity.DmpInParam;
-import com.redxun.core.entity.DmpResult;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import com.redxun.core.entity.DmpResult;
 
 /**
  * @author abao
@@ -183,5 +183,18 @@ public interface DmpFeignClient {
      */
     @PostMapping("/message/sendSdkPullDataMgsFeign")
     DmpResult sendSdkPullDataMgsFeign(@RequestBody DmpInParam param);
+
+
+    /**
+     * 根据id数组批量查询照明回路数据，附加配电箱和照明模块关系数据
+     *
+     * @param param DmpInParam
+     * @return DmpResult
+     * @参数说明 <p>"groupCode"：可选</p>
+     * <p>"projectId"：必传</p>
+     * <p>"ids"：["id1"]必传</p>
+     */
+    @PostMapping("/objectData/listLightingCircuitByIdsFeign")
+    DmpResult<JSONArray> listLightingCircuitByIdsFeign(@RequestBody DmpInParam param);
 
 }
