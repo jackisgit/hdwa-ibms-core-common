@@ -99,6 +99,11 @@ public class OcssiPanelCtrl extends BaseExtEntity<String> {
     @TableField(value = "DELETED_")
     private Short deleted;
 
+    @TableField(exist = false)
+    private String typeName;            // 组件名称
+
+    @TableField(exist = false)
+    private String layoutName;            // 布局名称
 
 
     @Override

@@ -22,10 +22,10 @@ public class EquipPlanDetailBindParam extends BaseParam {
     private String groupCode;
 
     @ApiModelProperty(value = "绑定参数")
-    private List<BindParam> bindList;
+    private List<BindParam> binding;
 
     @ApiModelProperty(value = "解绑参数")
-    private List<BindParam> unBindList;
+    private List<BindParam> unbinding;
 
     @ApiModelProperty(value = "用户ID")
     private String userId;

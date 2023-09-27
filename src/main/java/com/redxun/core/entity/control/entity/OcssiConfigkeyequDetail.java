@@ -85,6 +85,9 @@ public class OcssiConfigkeyequDetail extends BaseExtEntity<String> {
     @TableField(value = "DELETED_")
     private Short deleted;
 
+    @TableField(exist = false)
+    private String ibmsClassName;            // 设备类名称
+
 
     @Override
     public String getPkId() {

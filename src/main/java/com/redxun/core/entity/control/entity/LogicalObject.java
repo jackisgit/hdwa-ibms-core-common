@@ -76,13 +76,13 @@ public class LogicalObject extends BaseExtEntity<String> {
     @TableField(value = "local_id_")
     private String localId;
 
-    //父ID
-    @TableField(value = "PARENT_ID_")
-    private String parentId;
-
-    //状态
-    @TableField(value = "DELETED_")
-    private Short deleted;
+//    //父ID
+//    @TableField(value = "PARENT_ID_")
+//    private String parentId;
+//
+//    //状态
+//    @TableField(value = "DELETED_")
+//    private Short deleted;
 
     //楼层id
     @TableField(value = "floor_id_")
@@ -97,19 +97,19 @@ public class LogicalObject extends BaseExtEntity<String> {
     private String floorSequenceId;
 
     //空间id
-    @TableField(value = "space_id")
+    @TableField(value = "space_id_")
     private String spaceId;
 
     //空间名称
-    @TableField(value = "space_name")
+    @TableField(value = "space_name_")
     private String spaceName;
 
     //建筑id
-    @TableField(value = "build_id")
+    @TableField(value = "build_id_")
     private String buildId;
 
     //建筑名称
-    @TableField(value = "build_name")
+    @TableField(value = "build_name_")
     private String buildName;
 
 
