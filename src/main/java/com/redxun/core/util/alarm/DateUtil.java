@@ -38,6 +38,8 @@ public class DateUtil {
     // 时间格式-显示
     public final static String date_format_show = "yyyy-MM-dd HH:mm:ss";
     public final static String date_format_show_minute = "yyyy-MM-dd HH:mm";
+    public final static String SDF_SECOND2 = "yyyy.MM.dd HH:mm:ss";
+    public final static String SDF_SECOND3 = "yyyy.MM.dd HH:mm";
     private final static DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("yyyyMMddHHmmss");
     /**
      * 东八区时区偏移量

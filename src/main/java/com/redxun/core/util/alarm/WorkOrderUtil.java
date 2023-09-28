@@ -6,10 +6,15 @@ import cn.hutool.core.date.DateTime;
 import cn.hutool.core.lang.Assert;
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
+import cn.hutool.http.HttpUtil;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.google.common.collect.Lists;
+import com.redxun.common.base.db.BaseService;
+import com.redxun.common.base.entity.JsonResult;
+import com.redxun.core.constant.alarm.AlarmPushTypeEnum;
 import com.redxun.core.constant.alarm.AlarmToWorkOrderConstant;
+import com.redxun.core.constant.alarm.CommonConstant;
 import com.redxun.core.constant.alarm.FmAlarmToWorkOrderConstant;
 import com.redxun.core.entity.DmpInParam;
 import com.redxun.core.entity.DmpResult;
@@ -18,11 +23,13 @@ import com.redxun.core.entity.alarm.FmStandardWorkOrderVO;
 import com.redxun.core.entity.alarm.FmWorkOrderExcelVO;
 import com.redxun.core.entity.alarm.entity.AlarmInfo;
 import com.redxun.core.entity.alarm.entity.AlarmOrderConfig;
+import com.redxun.core.entity.alarm.entity.AlarmOrderRecord;
 import com.redxun.core.entity.alarm.request.FmWorkOrderReqVO;
 import com.redxun.core.feign.DmpFeignClient;
 import com.redxun.core.util.common.HttpUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.http.entity.ContentType;
 import org.springframework.stereotype.Component;
 import org.springframework.util.CollectionUtils;
 
@@ -33,6 +40,7 @@ import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -390,5 +398,94 @@ public class WorkOrderUtil {
         }
 
         return resultJson.getString("order_id");
+    }
+
+    public Object queryStandardWorkOrderList(BaseService<AlarmOrderRecord> alarmOrderRecordService, AlarmOrderConfig alarmOrderConfig, FmWorkOrderReqVO fmWorkOrderReqVO) throws Exception {
+        if (StrUtil.isNotBlank(fmWorkOrderReqVO.getAlarmId())) {
+            // 获取此报警记录下的工单ID集合
+            List<AlarmOrderRecord> alarmOrderRecordList = alarmOrderRecordService.lambdaQuery()
+                    .eq(AlarmOrderRecord::getProjectId, fmWorkOrderReqVO.getProjectId())
+                    .eq(StrUtil.isNotBlank(fmWorkOrderReqVO.getAlarmId()), AlarmOrderRecord::getAlarmId, fmWorkOrderReqVO.getAlarmId())
+                    .list();
+            if (CollectionUtil.isEmpty(alarmOrderRecordList)) {
+                JsonResult<List<?>> jsonResult = new JsonResult<>();
+                jsonResult.setSuccess(true);
+                jsonResult.setData(Lists.newArrayList());
+
+                return jsonResult;
+            }
+            List<String> ids = alarmOrderRecordList.stream().map(AlarmOrderRecord::getId).distinct().collect(Collectors.toList());
+            fmWorkOrderReqVO.setOrderIds(ids);
+        }
+
+        // 组装标准工单查询参数
+        JSONObject workOrderParam = this.workOrderParam(alarmOrderConfig, fmWorkOrderReqVO);
+        if (workOrderParam == null) {
+            return new JSONObject();
+        }
+        String queryUrl = alarmOrderConfig.getBaseUrl() + FmAlarmToWorkOrderConstant.QUERY_WORK_ORDER_LIST;
+        String responseStr = HttpUtil.createPost(queryUrl).body(workOrderParam.toJSONString(), ContentType.APPLICATION_JSON.toString()).timeout(180 * 1000).execute().body();
+        if (StrUtil.isBlank(responseStr)) {
+            JsonResult<String> jsonResult = new JsonResult<>();
+            jsonResult.setSuccess(true);
+            jsonResult.setData("工单服务，响应为空");
+
+            return jsonResult;
+        }
+
+        JSONObject response = JSONObject.parseObject(responseStr);
+        if (!AlarmToWorkOrderConstant.SUCCESS.equals(response.getString(AlarmToWorkOrderConstant.RESULT))) {
+            log.warn("工单服务，数据查询异常，响应数据：{}", responseStr);
+            JsonResult<String> jsonResult = new JsonResult<>();
+            jsonResult.setSuccess(true);
+            jsonResult.setData(response.getString(AlarmToWorkOrderConstant.RESULTMSG));
+
+            return jsonResult;
+        }
+
+        return response;
+    }
+
+    public JSONObject getMsgJsonObject(String projectId, String alarmId, String objId, String itemId, String orderId, String orderType, String orderState, String orderStateDesc) {
+        JSONObject msg = new JSONObject();
+        msg.put("pushType", AlarmPushTypeEnum.TO_ORDER.getType());
+        msg.put("projectId", projectId);
+        msg.put("alarmId", alarmId);
+        msg.put("objId", objId);
+        msg.put("itemId", itemId);
+        msg.put("orderId", orderId);
+        msg.put("orderType", orderType);
+        msg.put("orderState", orderState);
+        msg.put("orderStateDesc", orderStateDesc);
+
+        return msg;
+    }
+
+    /**
+     * 工单类型模拟数据，因为请求工单接口不通，先使用模拟数据进行联调
+     */
+    public List<Map<String, String>> initTestData() {
+        List<Map<String, String>> list = new ArrayList<>();
+        Map<String, String> map = new HashMap<>();
+        map.put(CommonConstant.PLAN_ID, "fm");
+        map.put(CommonConstant.PLAN_NAME, "FM工单系统");
+        list.add(map);
+        map = new HashMap<>();
+        map.put(CommonConstant.PLAN_ID, "fmc");
+        map.put(CommonConstant.PLAN_NAME, "FMC工单系统");
+        list.add(map);
+        map = new HashMap<>();
+        map.put(CommonConstant.PLAN_ID, "wanda");
+        map.put(CommonConstant.PLAN_NAME, "万达工程信息化工单系统");
+        list.add(map);
+        map = new HashMap<>();
+        map.put(CommonConstant.PLAN_ID, "paixun");
+        map.put(CommonConstant.PLAN_NAME, "派巡工单系统");
+        list.add(map);
+        map = new HashMap<>();
+        map.put(CommonConstant.PLAN_ID, "haitian");
+        map.put(CommonConstant.PLAN_NAME, "海天物业工单系统");
+        list.add(map);
+        return list;
     }
 }

@@ -4,17 +4,17 @@ import cn.hutool.core.util.ObjectUtil;
 import com.alibaba.fastjson.JSONObject;
 import com.googlecode.aviator.AviatorEvaluator;
 import com.redxun.core.entity.alarm.ConditionVO;
+import com.redxun.core.entity.alarm.ExcelAlarmTriggerVO;
 import com.redxun.core.entity.alarm.TriggerVO;
+import com.redxun.core.entity.alarm.entity.AlarmDefine;
+import com.redxun.core.entity.alarm.entity.AlarmItemProject;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.*;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 /**
  * 报警trigger转换
@@ -232,4 +232,27 @@ public class AlarmConditionUtil {
                 return null;
         }
     }
+
+    public static boolean isSame(ExcelAlarmTriggerVO excelTrigger, ExcelAlarmTriggerVO e, String no) {
+        return excelTrigger.getWhetherPreRequisites().equals(no)
+                && excelTrigger.getIbmsSceneName().equals(e.getIbmsSceneName())
+                && excelTrigger.getIbmsSceneCode().equals(e.getIbmsSceneCode())
+                && excelTrigger.getIbmsSysName().equals(e.getIbmsSysName())
+                && excelTrigger.getIbmsSysCode().equals(e.getIbmsSysCode())
+                && excelTrigger.getIbmsClassName().equals(e.getIbmsClassName())
+                && excelTrigger.getIbmsClassCode().equals(e.getIbmsClassCode())
+                && excelTrigger.getClassCode().equals(e.getClassCode())
+                && excelTrigger.getCategoryGroupName().equals(e.getCategoryGroupName())
+                && excelTrigger.getCategoryGroupCode().equalsIgnoreCase(e.getCategoryGroupCode())
+                && excelTrigger.getWhetherPreRequisites().equals(e.getWhetherPreRequisites());
+    }
+
+    public static boolean isUpdateCondition(AlarmDefine alarmDefine, AlarmItemProject alarmItem, ConditionVO conditionVO, ConditionVO configConditionVO) {
+        return !Objects.equals(alarmItem.getLevel(), alarmDefine.getLevel()) ||
+                !Objects.equals(alarmItem.getConcern(), alarmDefine.getConcern()) ||
+                !Objects.equals(conditionVO.getTrigger(), configConditionVO.getTrigger()) ||
+                !Objects.equals(conditionVO.getEffectTime(), configConditionVO.getEffectTime()) ||
+                !Objects.equals(conditionVO.getTriggerUphold(), configConditionVO.getTriggerUphold());
+    }
+
 }

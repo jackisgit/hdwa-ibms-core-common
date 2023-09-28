@@ -1,5 +1,6 @@
 package com.redxun.core.constant.alarm;
 
+import cn.hutool.core.util.StrUtil;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
@@ -22,4 +23,18 @@ public enum HtWorkOrderStateEnum {
     @Setter
     @Getter
     private String desc;
+
+    public static String getDesc(String type) {
+        if (type == null) {
+            return StrUtil.EMPTY;
+        }
+        HtWorkOrderStateEnum[] values = HtWorkOrderStateEnum.values();
+        for (HtWorkOrderStateEnum stateEnum : values) {
+            if (stateEnum.getType().equals(type)) {
+                return stateEnum.getDesc();
+            }
+        }
+
+        return StrUtil.EMPTY;
+    }
 }
