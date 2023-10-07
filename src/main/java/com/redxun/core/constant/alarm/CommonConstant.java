@@ -90,6 +90,8 @@ public interface CommonConstant {
 
     String OPEN_STR = "open";
 
+    String REMARK_STR = "remark";
+
     String SUCCESS_DESC = "*成功、";
 
     String FAIL_DESC = "*失败、";
@@ -124,9 +126,13 @@ public interface CommonConstant {
 
     int FORWARD_MONTH_DAY_NUM = -30;
 
+    int FORWARD_WEEK_DAY_NUM = -7;
+
     String INITIAL_TIME = "000000";
 
     String SPLIT_STR2 = "-";
+
+    String SPLIT_STR3 = ":";
 
     String H_STR = "h";
 
@@ -263,4 +269,34 @@ public interface CommonConstant {
     String ENABLE_USER = "enableUser";
 
     String FILE_TYPE = "fileType";
+
+    String ALARM_ID = "alarmId";
+
+    String ORDER_STATE_DESC = "orderStateDesc";
+
+    String ORDER_ID = "orderId";
+
+    String ORDER_TYPE = "orderType";
+
+    String ORDER_STATUS = "orderStatus";
+
+    String ALARM_ORDER_RECORD_SHEET_NAME = "报警工单记录";
+
+    String ALARM_ORDER_RECORD_SHEET_NAME1 = "报警工单记录\t";
+
+    String ERROR_STR = " 错误信息：";
+
+    String LEAD_STR = "LEAD";
+
+    String PARAMS_STR = "params";
+
+    String BUSINESS_ID = "businessID";
+
+    String NEW_STATE = "newstate";
+
+    String HANDLED_ELSE = "HANDLED-ELSE";
+
+    String REALFAULT_STR = "REALFAULT:";
+
+    String EMPTY_ARR_STR = "[]";
 }

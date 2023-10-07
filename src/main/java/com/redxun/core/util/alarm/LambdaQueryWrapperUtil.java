@@ -680,4 +680,31 @@ public class LambdaQueryWrapperUtil {
                 .builder();
         alarmTypeProjectService.remove(queryCondition);
     }
+
+    /**
+     * 获取参数构造链
+     */
+    public LambdaQueryChainWrapper<AlarmInfo> getChainWrapper(BaseService<AlarmInfo> alarmRecordService, AlarmRecordCountReqVO alarmInfoCountDto) {
+        LambdaQueryChainWrapper<AlarmInfo> chainWrapper = alarmRecordService.lambdaQuery()
+                .eq(AlarmInfo::getProjectId, alarmInfoCountDto.getProjectId())
+                .eq(AlarmInfo::getGroupCode, alarmInfoCountDto.getGroupCode())
+                .eq(alarmInfoCountDto.getConcern() != null, AlarmInfo::getConcern, alarmInfoCountDto.getConcern())
+                .eq(alarmInfoCountDto.getAlarmSource() != null, AlarmInfo::getAlarmSource, alarmInfoCountDto.getAlarmSource())
+                .eq(StrUtil.isNotBlank(alarmInfoCountDto.getLevel()), AlarmInfo::getLevel, alarmInfoCountDto.getLevel())
+                .eq(StrUtil.isNotBlank(alarmInfoCountDto.getObjId()), AlarmInfo::getObjId, alarmInfoCountDto.getObjId())
+                .eq(StrUtil.isNotBlank(alarmInfoCountDto.getItemId()), AlarmInfo::getItemId, alarmInfoCountDto.getItemId())
+                .eq(StrUtil.isNotBlank(alarmInfoCountDto.getIbmsSceneCode()), AlarmInfo::getIbmsSceneCode, alarmInfoCountDto.getIbmsSceneCode())
+                .eq(StrUtil.isNotBlank(alarmInfoCountDto.getIbmsClassCode()), AlarmInfo::getIbmsClassCode, alarmInfoCountDto.getIbmsClassCode())
+                .eq(StrUtil.isNotBlank(alarmInfoCountDto.getItemGroupCode()), AlarmInfo::getItemGroupCode, alarmInfoCountDto.getItemGroupCode())
+                .le(StrUtil.isNotBlank(alarmInfoCountDto.getEndTime()), AlarmInfo::getTriggerTime, alarmInfoCountDto.getEndTime())
+                .ge(StrUtil.isNotBlank(alarmInfoCountDto.getStartTime()), AlarmInfo::getTriggerTime, alarmInfoCountDto.getStartTime())
+                .eq(alarmInfoCountDto.getClassStatus() != null, AlarmInfo::getClassStatus, alarmInfoCountDto.getClassStatus())
+                .eq(AlarmInfo::getValid, INTEGER_ONE);
+
+        return chainWrapper;
+    }
+
+    public void setActualAlarmLevel(LambdaQueryChainWrapper<AlarmInfo> queryWrapper, Integer level) {
+        queryWrapper.eq(AlarmInfo::getLevel, level);
+    }
 }
