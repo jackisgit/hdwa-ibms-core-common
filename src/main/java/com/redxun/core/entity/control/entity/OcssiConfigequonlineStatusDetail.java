@@ -83,6 +83,9 @@ public class OcssiConfigequonlineStatusDetail extends BaseExtEntity<String> {
     @TableField(value = "DELETED_")
     private Short deleted;
 
+    @TableField(exist = false)
+    private String ibmsSceneName;
+
 
 
     @Override
