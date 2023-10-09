@@ -12,12 +12,10 @@ import com.alibaba.fastjson.JSONObject;
 import com.google.common.collect.Lists;
 import com.redxun.common.base.db.BaseService;
 import com.redxun.common.base.entity.JsonResult;
-import com.redxun.core.constant.alarm.AlarmPushTypeEnum;
-import com.redxun.core.constant.alarm.AlarmToWorkOrderConstant;
-import com.redxun.core.constant.alarm.CommonConstant;
-import com.redxun.core.constant.alarm.FmAlarmToWorkOrderConstant;
+import com.redxun.core.constant.alarm.*;
 import com.redxun.core.entity.DmpInParam;
 import com.redxun.core.entity.DmpResult;
+import com.redxun.core.entity.alarm.AlarmInfoVO;
 import com.redxun.core.entity.alarm.AlarmRecordCommentVO;
 import com.redxun.core.entity.alarm.FmStandardWorkOrderVO;
 import com.redxun.core.entity.alarm.FmWorkOrderExcelVO;
@@ -39,10 +37,7 @@ import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 import static cn.hutool.core.util.StrUtil.DASHED;
@@ -487,5 +482,45 @@ public class WorkOrderUtil {
         map.put(CommonConstant.PLAN_NAME, "海天物业工单系统");
         list.add(map);
         return list;
+    }
+
+    public void setTestParam(JSONObject param) {
+        //测试环境，赋一些默认值
+        param.put(AlarmToWorkOrderConstant.PARAM_SITEID, AlarmToWorkOrderConstant.PROJECT_TEST);
+        param.put(AlarmToWorkOrderConstant.PARAM_LYRWBH, AlarmToWorkOrderConstant.RESOURCE_CODE_TEST);
+        param.put(AlarmToWorkOrderConstant.PARAM_WTLY, AlarmToWorkOrderConstant.RESOURCE_FROM);
+        param.put(AlarmToWorkOrderConstant.PARAM_HYSBBM, AlarmToWorkOrderConstant.OBJECT_CODE);
+        param.put(AlarmToWorkOrderConstant.PARAM_WTXX, AlarmToWorkOrderConstant.PROBLEM_DESCRIPTION);
+        param.put(AlarmToWorkOrderConstant.PARAM_CTX, AlarmToWorkOrderConstant.REPAIR_PERSON);
+    }
+
+    public void setOrderReqParam(AlarmInfoVO alarmInfoVO, String workerOrderId, JSONObject param, JSONObject objectInfo, Map<String, String> projectRelationInfo) {
+        param.put(AlarmToWorkOrderConstant.PARAM_SITEID, projectRelationInfo.get(alarmInfoVO.getProjectId()));
+        param.put(AlarmToWorkOrderConstant.PARAM_LYRWBH, workerOrderId);
+        //报修服务来源
+        param.put(AlarmToWorkOrderConstant.PARAM_WTLY, AlarmToWorkOrderConstant.RESOURCE_FROM);
+        param.put(AlarmToWorkOrderConstant.PARAM_HYSBBM, objectInfo.getString(CommonConstant.LOCAL_ID));
+        param.put(AlarmToWorkOrderConstant.PARAM_WTXX, alarmInfoVO.getName() + ": " + alarmInfoVO.getAlarmDescribe());
+        param.put(AlarmToWorkOrderConstant.PARAM_CTX, StrUtil.isBlank(alarmInfoVO.getUserId()) ? CommonConstant.WEIBO_25 : alarmInfoVO.getUserId());
+    }
+
+    public void setOrderReqParamCommon(JSONObject param, AlarmInfoVO alarmInfoVO) {
+        param.put(AlarmToWorkOrderConstant.PARAM_BXSJ, com.redxun.core.util.alarm.DateUtil.format(new Date(), DateUtil.date_format_show));
+        if (StringUtils.isNotBlank(alarmInfoVO.getTriggerTime())) {
+            param.put(AlarmToWorkOrderConstant.PARAM_GZSJ, com.redxun.core.util.alarm.DateUtil.format(new Date(Long.parseLong(alarmInfoVO.getTriggerTime())), DateUtil.date_format_show));
+        } else {
+            param.put(AlarmToWorkOrderConstant.PARAM_GZSJ, com.redxun.core.util.alarm.DateUtil.format(new Date(), DateUtil.date_format_show));
+        }
+
+        param.put(AlarmToWorkOrderConstant.PARAM_ZYJXT, StringUtils.EMPTY);
+        String level = AlarmLevelEnum.SLIGHT.getWdWorkorderValue();
+        if (AlarmLevelEnum.SEVERE.getCode().equals(level)) {
+            level = AlarmLevelEnum.SEVERE.getWdWorkorderValue();
+        }
+        if (AlarmLevelEnum.HEAVIER.getCode().equals(level)) {
+            level = AlarmLevelEnum.HEAVIER.getWdWorkorderValue();
+        }
+
+        param.put(AlarmToWorkOrderConstant.PARAM_FWSQYXJ, level);
     }
 }

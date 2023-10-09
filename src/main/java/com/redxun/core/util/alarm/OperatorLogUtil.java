@@ -27,7 +27,17 @@ public class OperatorLogUtil {
             request = ((ServletRequestAttributes) RequestContextHolder.getRequestAttributes()).getRequest();
         } catch (Exception e) {
         }
+
         return new SystemOperationLogSaveDto(request, groupCode, projectId, userId, logSource.name(), systemType.name(), module.name(), details);
+    }
+
+    public static SystemOperationLogSaveDto setIBMSValue(SystemOperationLogSaveDto systemOperationLogSaveDto, String ibmsClassCode, String ibmsClassName, String ibmsSceneCode, String ibmsSceneName) {
+        systemOperationLogSaveDto.setIbmsClassCode(ibmsClassCode);
+        systemOperationLogSaveDto.setIbmsClassName(ibmsClassName);
+        systemOperationLogSaveDto.setIbmsSceneCode(ibmsSceneCode);
+        systemOperationLogSaveDto.setIbmsSceneName(ibmsSceneName);
+
+        return systemOperationLogSaveDto;
     }
 
     public static PushBigDataAlarmVO getPushBigDataUntreatedAlarmVO(AlarmInfo alarmInfo, String formatDateStr, String operaiontime, String remark, Map<String, String> projectMap, String pointCodeXk) {

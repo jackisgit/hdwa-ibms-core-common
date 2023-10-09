@@ -1,23 +1,23 @@
 package com.redxun.core.util.alarm;
 
 import cn.hutool.core.collection.CollectionUtil;
-import cn.hutool.core.date.DateField;
-import cn.hutool.core.date.DateTime;
 import cn.hutool.core.util.StrUtil;
 import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import com.baomidou.mybatisplus.core.metadata.OrderItem;
+import com.baomidou.mybatisplus.core.toolkit.IdWorker;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.conditions.query.LambdaQueryChainWrapper;
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.google.common.base.CaseFormat;
 import com.google.common.collect.Lists;
 import com.redxun.common.base.db.BaseDao;
 import com.redxun.common.base.db.BaseService;
 import com.redxun.core.constant.alarm.*;
 import com.redxun.core.entity.alarm.AlarmDefineBatchSaveVO;
+import com.redxun.core.entity.alarm.AlarmRecordCountVO;
 import com.redxun.core.entity.alarm.BaseEntityNoClassCodeVO;
 import com.redxun.core.entity.alarm.BaseEntityVO;
 import com.redxun.core.entity.alarm.entity.*;
@@ -26,17 +26,14 @@ import com.redxun.core.entity.alarm.response.AlarmRecordPageResVO;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.math.NumberUtils;
-import org.apache.commons.lang3.tuple.Pair;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 import static org.apache.commons.lang3.math.NumberUtils.INTEGER_ONE;
+import static org.apache.commons.lang3.math.NumberUtils.INTEGER_ZERO;
 
 @Component
 public class LambdaQueryWrapperUtil {
@@ -706,5 +703,201 @@ public class LambdaQueryWrapperUtil {
 
     public void setActualAlarmLevel(LambdaQueryChainWrapper<AlarmInfo> queryWrapper, Integer level) {
         queryWrapper.eq(AlarmInfo::getLevel, level);
+    }
+
+    public Integer getAlarmRecordCount(BaseService<AlarmInfo> alarmInfoService, String projectId, String itemId, String objId, String startTime, String endTime) {
+        return alarmInfoService.lambdaQuery()
+                .eq(AlarmInfo::getProjectId, projectId)
+                .eq(StrUtil.isNotBlank(itemId), AlarmInfo::getItemId, itemId)
+                .eq(StrUtil.isNotBlank(objId), AlarmInfo::getObjId, objId)
+                .le(StrUtil.isNotBlank(endTime), AlarmInfo::getTriggerTime, endTime)
+                .ge(StrUtil.isNotBlank(startTime), AlarmInfo::getTriggerTime, startTime)
+                .eq(AlarmInfo::getValid, INTEGER_ONE)
+                .count();
+    }
+
+    public List<AlarmInfo> getAlarmInfos(BaseService<AlarmInfo> alarmInfoService, JSONObject requestParam) {
+        return alarmInfoService.lambdaQuery()
+                .eq(AlarmInfo::getProjectId, requestParam.getString(CommonConstant.PROJECT_ID))
+                .eq(AlarmInfo::getGroupCode, requestParam.getString(CommonConstant.GROUP_CODE))
+                .and(queryWrapper -> queryWrapper
+                        .eq(AlarmInfo::getTreatState, AlarmTreatStateEnum.COMPLETED.getType())
+                        .or()
+                        .eq(AlarmInfo::getState, AlarmStateEnum.EXPIRE.getType()))
+                .list();
+    }
+
+    public List<AlarmDefine> getAlarmDefines(BaseService<AlarmDefine> alarmDefineService, String projectId) {
+        return alarmDefineService.lambdaQuery()
+                .eq(AlarmDefine::getGroupCode, CommonConstant.WD_STR)
+                .eq(AlarmDefine::getProjectId, projectId)
+                .eq(AlarmDefine::getValid, NumberUtils.INTEGER_ONE)
+                .list();
+    }
+
+    public List<AlarmDefine> getAlarmDefines(BaseService<AlarmDefine> alarmDefineService, List<String> configIds) {
+        return alarmDefineService.lambdaQuery()
+                .in(AlarmDefine::getId, configIds)
+                .eq(AlarmDefine::getValid, NumberUtils.INTEGER_ONE)
+                .list();
+    }
+
+    public List<AlarmSegregate> getAlarmSegregates(BaseService<AlarmSegregate> alarmSegregateService, String projectId) {
+        return alarmSegregateService.lambdaQuery()
+                .eq(AlarmSegregate::getGroupCode, CommonConstant.WD_STR)
+                .eq(AlarmSegregate::getProjectId, projectId)
+                .list();
+    }
+
+    public Integer getAlarmOrderRecordCount(BaseService<AlarmOrderRecord> alarmOrderRecordService, AlarmInfo alarmInfo) {
+        return alarmOrderRecordService.lambdaQuery()
+                .eq(AlarmOrderRecord::getAlarmId, alarmInfo.getId())
+                .count();
+    }
+
+    public void updateAlarmDefine(BaseService<AlarmDefine> alarmDefineService, List<String> configIds, int openStatus) {
+        alarmDefineService.lambdaUpdate()
+                .in(AlarmDefine::getId, configIds)
+                .set(AlarmDefine::getOpen, openStatus)
+                .update(new AlarmDefine());
+    }
+
+    public List<AlarmTrigger> getAlarmTriggers(BaseService<AlarmTrigger> alarmTriggerService, AlarmTrigger alarmTrigger, ConfigExcelVersion configExcelVersion) {
+        LambdaQueryWrapper<AlarmTrigger> queryCondition = new LambdaQueryWrapper<>();
+        queryCondition.eq(AlarmTrigger::getIbmsSceneCode, alarmTrigger.getIbmsSceneCode());
+        queryCondition.eq(AlarmTrigger::getIbmsClassCode, alarmTrigger.getIbmsClassCode());
+        queryCondition.eq(AlarmTrigger::getCategoryGroupCode, alarmTrigger.getCategoryGroupCode());
+        queryCondition.eq(AlarmTrigger::getValid, NumberUtils.INTEGER_ONE);
+
+        if (com.redxun.common.tool.StringUtils.isNotBlank(alarmTrigger.getVersionId())) {
+            queryCondition.eq(AlarmTrigger::getVersionId, alarmTrigger.getVersionId());
+        } else {
+            // 指定业务表的最新版本信息
+            if (configExcelVersion != null) {
+                queryCondition.eq(AlarmTrigger::getVersionId, configExcelVersion.getId());
+            }
+        }
+        queryCondition.orderByAsc(AlarmTrigger::getSequence);
+
+        return alarmTriggerService.list(queryCondition);
+    }
+
+    public List<AlarmTypeProject> getAlarmTypeProjects(BaseService<AlarmTypeProject> alarmTypeProjectService, AlarmTypeQueryReqVO alarmTypeQueryReqVO) {
+        LambdaQueryWrapper<AlarmTypeProject> queryCondition = new LambdaQueryWrapper<>();
+        queryCondition.eq(com.redxun.common.tool.StringUtils.isNotBlank(alarmTypeQueryReqVO.getGroupCode()), AlarmTypeProject::getGroupCode, alarmTypeQueryReqVO.getGroupCode())
+                .eq(com.redxun.common.tool.StringUtils.isNotBlank(alarmTypeQueryReqVO.getProjectId()), AlarmTypeProject::getProjectId, alarmTypeQueryReqVO.getProjectId())
+                .like(com.redxun.common.tool.StringUtils.isNotBlank(alarmTypeQueryReqVO.getCategoryGroupName()), AlarmTypeProject::getCategoryGroupName, alarmTypeQueryReqVO.getCategoryGroupName())
+                .eq(AlarmTypeProject::getValid, NumberUtils.INTEGER_ONE)
+                .orderByAsc(AlarmTypeProject::getSequence);
+
+        return alarmTypeProjectService.list(queryCondition);
+    }
+
+    public AlarmOrderConfig getAlarmOrderConfig(BaseService<AlarmOrderConfig> alarmOrderConfigService, String projectId) {
+        LambdaQueryWrapper<AlarmOrderConfig> queryCondition = new LambdaQueryWrapper<>();
+        queryCondition.eq(AlarmOrderConfig::getProjectId, projectId);
+
+        return alarmOrderConfigService.getOne(queryCondition);
+    }
+
+    public long getCount(BaseService<ConfigExcelVersion> configExcelVersionService, String tableName) {
+        LambdaQueryWrapper<ConfigExcelVersion> queryCondition = new LambdaQueryWrapper<>();
+        queryCondition.eq(ConfigExcelVersion::getTableName, tableName);
+
+        return configExcelVersionService.count(queryCondition);
+    }
+
+    public List<AlarmDefine> getAlarmDefines(BaseService<AlarmDefine> alarmDefineService, List<AlarmDefine> alarmDefineList, List<String> updateIds) {
+        LambdaQueryWrapper<AlarmDefine> queryCondition = new LambdaQueryWrapper<>();
+        queryCondition.in(AlarmDefine::getId, updateIds);
+        alarmDefineList = alarmDefineService.list(queryCondition);
+
+        return alarmDefineList;
+    }
+
+    public List<AlarmDefine> getAlarmDefines(BaseDao<AlarmDefine> defineMapper, AlarmDefineBatchSaveVO alarmDefineBatchSaveVO) {
+        LambdaQueryWrapper<AlarmDefine> queryCondition = new LambdaQueryWrapper<>();
+        queryCondition.eq(AlarmDefine::getItemId, alarmDefineBatchSaveVO.getItemId());
+
+        return defineMapper.selectList(queryCondition);
+    }
+
+    public List<ConfigExcelVersion> getConfigExcelVersions(BaseService<ConfigExcelVersion> configExcelVersionService, String tableName) {
+        LambdaQueryWrapper<ConfigExcelVersion> queryCondition = new LambdaQueryWrapper<>();
+        queryCondition.eq(ConfigExcelVersion::getTableName, tableName);
+        // 根据版本号降序
+        queryCondition.orderByDesc(ConfigExcelVersion::getVersionAutoIncrement);
+
+        return configExcelVersionService.list(queryCondition);
+    }
+
+    public void updateAlarmDefine(BaseService<AlarmDefine> alarmDefineService, AlarmDefine alarmDefine, List<String> updateIds) {
+        LambdaUpdateWrapper<AlarmDefine> updateCondition = new UpdateWrapper<AlarmDefine>().lambda();
+        updateCondition.set(AlarmDefine::getAutoToWorkOrder, alarmDefine.getAutoToWorkOrder())
+                .in(AlarmDefine::getId, updateIds);
+        alarmDefineService.update(updateCondition);
+    }
+
+    public AlarmRecordCountVO actualAlarmRecordCount(BaseService<AlarmInfo> alarmRecordService, AlarmRecordCountReqVO alarmRecordCountReqVO) {
+        AlarmRecordCountVO res = new AlarmRecordCountVO();
+        // 未处理
+        LambdaQueryChainWrapper<AlarmInfo> lambdaQueryChainWrapper = this.getChainWrapper(alarmRecordService, alarmRecordCountReqVO);
+        this.setActualAlarmStatus(lambdaQueryChainWrapper, AlarmStateEnum.NOT_STARTED.getType(), AlarmTreatStateEnum.NOT_STARTED.getType());
+        Integer num = lambdaQueryChainWrapper.count();
+        res.setUntreatedCount(num == null ? INTEGER_ZERO : num);
+        // 处理中
+        LambdaQueryChainWrapper<AlarmInfo> lambdaQueryChainWrapper1 = this.getChainWrapper(alarmRecordService, alarmRecordCountReqVO);
+        this.setActualAlarmStatus(lambdaQueryChainWrapper1, null, AlarmTreatStateEnum.HANDLING.getType());
+        num = lambdaQueryChainWrapper1.count();
+        res.setProcessingCount(num == null ? INTEGER_ZERO : num);
+        // 自恢复
+        LambdaQueryChainWrapper<AlarmInfo> lambdaQueryChainWrapper2 = this.getChainWrapper(alarmRecordService, alarmRecordCountReqVO);
+        this.setActualAlarmStatus(lambdaQueryChainWrapper2, AlarmStateEnum.RECOVERED.getType(), AlarmTreatStateEnum.NOT_STARTED.getType());
+        num = lambdaQueryChainWrapper2.count();
+        res.setRestoredCount(num == null ? INTEGER_ZERO : num);
+
+        return res;
+    }
+
+    public List<AlarmDefine> getAlarmDefines(Map<String, JSONObject> rwdObjectMap, List<String> objIdList, AlarmDefineBatchSaveVO alarmDefineBatchSaveVO, Map<String, AlarmDefine> oldObjIdMap, Map<String, JSONObject> equipPositionMap) {
+        List<AlarmDefine> alarmDefineList = new ArrayList<>();
+        for (String objId : objIdList) {
+            //获取管理范围当前设备的相关
+            JSONObject object = rwdObjectMap.get(objId);
+            //判断当前的报警定义之前是否已经存在
+            AlarmDefine oldAlarmDefine = oldObjIdMap.get(objId);
+            AlarmDefine newAlarmDefine;
+            if (oldAlarmDefine != null) {
+                newAlarmDefine = oldAlarmDefine;
+                newAlarmDefine.setUpdateTime(new Date());
+                newAlarmDefine.setUpdateUser(alarmDefineBatchSaveVO.getUserId());
+                BeanUtils.copyProperties(alarmDefineBatchSaveVO, newAlarmDefine, CommonConstant.OPEN_STR, CommonConstant.REMARK_STR);
+            } else {
+                //如果之前不存在则新建报警定义，并赋默认值
+                newAlarmDefine = new AlarmDefine();
+                BeanUtils.copyProperties(alarmDefineBatchSaveVO, newAlarmDefine);
+                newAlarmDefine.setObjId(objId);
+                newAlarmDefine.setId(IdWorker.getIdStr());
+                newAlarmDefine.setOpen(INTEGER_ONE);
+                newAlarmDefine.setCreateTime(new Date());
+                newAlarmDefine.setCreateUser(alarmDefineBatchSaveVO.getUserId());
+            }
+            // 空间信息
+            JSONObject locationVO = equipPositionMap.get(objId);
+            if (locationVO != null) {
+                if (locationVO.getJSONArray(CommonConstant.BELONG_SPACE) != null && locationVO.getJSONArray(CommonConstant.BELONG_SPACE).size() != INTEGER_ZERO) {
+                    newAlarmDefine.setSpaceId(locationVO.getJSONArray(CommonConstant.BELONG_SPACE).getJSONObject(INTEGER_ZERO).getString(CommonConstant.ID));
+                    newAlarmDefine.setSpaceName(locationVO.getJSONArray(CommonConstant.BELONG_SPACE).getJSONObject(INTEGER_ZERO).getString(CommonConstant.LOCAL_NAME));
+                }
+                newAlarmDefine.setFloorId(locationVO.getString(CommonConstant.FLOOR_ID));
+                newAlarmDefine.setFloorName(locationVO.getString(CommonConstant.FLOOR_NAME));
+            }
+            newAlarmDefine.setClassStatus(alarmDefineBatchSaveVO.getClassStatus());
+            newAlarmDefine.setLocalName(DmpResponseUtil.getLocalName(object));
+            newAlarmDefine.setLocalId(DmpResponseUtil.getLocalId(object));
+            alarmDefineList.add(newAlarmDefine);
+        }
+
+        return alarmDefineList;
     }
 }

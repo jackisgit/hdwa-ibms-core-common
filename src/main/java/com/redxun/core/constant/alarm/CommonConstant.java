@@ -13,6 +13,8 @@ public interface CommonConstant {
      */
     String ALARM_LEVEL = "alarmLevel";
 
+    String LEVEL = "level";
+
     /**
      * 报警最多可存的版本数量
      */
@@ -124,6 +126,8 @@ public interface CommonConstant {
 
     String NO_STR = "否";
 
+    String EMPTY_VALUE_DESC = "空值";
+
     int FORWARD_MONTH_DAY_NUM = -30;
 
     int FORWARD_WEEK_DAY_NUM = -7;
@@ -170,7 +174,11 @@ public interface CommonConstant {
 
     String IBMS_SCENE_NAME = "ibmsSceneName";
 
+    String HEAD_CELL_INDEX_DESC = "序号";
+
     String IBMS_SCENE_NAME_DESC = "产品模块";
+
+    String HEAD_ERROR_MSG_SPLIT_STR = "、第";
 
     String IBMS_SYS_NAME = "ibmsSysName";
 
@@ -195,6 +203,10 @@ public interface CommonConstant {
     String WHETHER_PRE_REQUISITES = "whetherPreRequisites";
 
     String WHETHER_PRE_REQUISITES_DESC = "是前提条件";
+
+    String ALARM_TYPE_CODE_DESC = "报警类型编码";
+
+    String ALARM_TYPE_NAME_DESC = "报警类型名称";
 
     String INFO_CODE_NAME = "infoCodeName";
 
@@ -298,5 +310,51 @@ public interface CommonConstant {
 
     String REALFAULT_STR = "REALFAULT:";
 
+    String HANDLED_HY = "HANDLED-HY";
+
+    String AUTO_RECOVER = "AUTORECOVER";
+
     String EMPTY_ARR_STR = "[]";
+
+    String LOCAL_ID = "localId";
+
+    String WEIBO_25 = "weibo25";
+
+    int FOUR_NUMBER_MAX = 9999;
+
+    String STATE = "state";
+
+    String AUTO_TO_WORK_ORDER = "autoToWorkOrder";
+
+    String DURATION = "duration";
+
+    String TRIGGER_TIME = "triggerTime";
+
+    String CONCERN = "concern";
+
+    String ES_SCRIPT = "[2, 1, 3].indexOf((int)doc['state'].value)";
+
+    String FAIL = "fail";
+
+    String SYSTEM_STR = "system";
+
+    String CONFIG_AUTO_TO_ORDER_DESC = "配置自动转工单";
+
+    String CANCEL_CONFIG_AUTO_TO_ORDER_DESC = "取消配置自动转工单";
+
+    String OBJ_TYPE = "objType";
+
+    String CREATE_USER = "createUser";
+
+    String CREATE_TIME = "createTime";
+
+    String ITEM_CODE = "itemCode";
+
+    String SORT = "sort";
+
+    String ITEM_GROUP_CODE = "itemGroupCode";
+
+    String ITEM_GROUP_NAME = "itemGroupName";
+
+    String EIGHT_ZONE_OFF_SET = "+8";
 }
