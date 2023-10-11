@@ -23,4 +23,12 @@ public class OcssiConfigkeyequParam extends BaseParam {
     @ApiModelProperty(value = "集团编码")
     private String groupCode;
 
+    public OcssiConfigkeyequParam() {
+    }
+
+    public OcssiConfigkeyequParam(String groupCode, String projectId) {
+        this.setGroupCode(groupCode);
+        this.setProjectId(projectId);
+    }
+
 }
