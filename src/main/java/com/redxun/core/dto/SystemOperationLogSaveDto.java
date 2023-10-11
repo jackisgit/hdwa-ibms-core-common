@@ -140,4 +140,15 @@ public class SystemOperationLogSaveDto {
         this.ipAddress = RequestUtil.getIpAddress(request);
     }
 
+    public SystemOperationLogSaveDto(String groupCode, String projectId, String userId, String logSource, String systemType, String module, String details) {
+        this.groupCode = groupCode;
+        this.projectId = projectId;
+        this.userId = userId;
+        this.logSource = logSource;
+        this.systemType = systemType;
+        this.module = module;
+        this.details = details;
+        this.ipAddress = "";
+    }
+
 }
