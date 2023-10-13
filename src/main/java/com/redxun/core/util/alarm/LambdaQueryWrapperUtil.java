@@ -2,6 +2,7 @@ package com.redxun.core.util.alarm;
 
 import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.util.StrUtil;
+import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
@@ -16,10 +17,7 @@ import com.google.common.collect.Lists;
 import com.redxun.common.base.db.BaseDao;
 import com.redxun.common.base.db.BaseService;
 import com.redxun.core.constant.alarm.*;
-import com.redxun.core.entity.alarm.AlarmDefineBatchSaveVO;
-import com.redxun.core.entity.alarm.AlarmRecordCountVO;
-import com.redxun.core.entity.alarm.BaseEntityNoClassCodeVO;
-import com.redxun.core.entity.alarm.BaseEntityVO;
+import com.redxun.core.entity.alarm.*;
 import com.redxun.core.entity.alarm.entity.*;
 import com.redxun.core.entity.alarm.request.*;
 import com.redxun.core.entity.alarm.response.AlarmRecordPageResVO;
@@ -317,7 +315,7 @@ public class LambdaQueryWrapperUtil {
         String projectId = alarmInfo.getProjectId();
         String groupCode = alarmInfo.getGroupCode();
         QueryWrapper<AlarmInfo> queryCondition = new QueryWrapper<>();
-        queryCondition.select("COUNT(*) as num,IBMS_SCENE_CODE_ as ibmsSceneCode").
+        queryCondition.select("COUNT(*) as num,IBMS_SCENE_CODE_ as ibmsSceneCode, CLASS_CODE_ as classCode").
                 eq("PROJECT_ID_", projectId).
                 eq("GROUP_CODE_", groupCode).
                 eq("STATE_", alarmInfo.getState()).
@@ -331,7 +329,7 @@ public class LambdaQueryWrapperUtil {
         String projectId = alarmInfo.getProjectId();
         String groupCode = alarmInfo.getGroupCode();
         QueryWrapper<AlarmInfo> queryCondition = new QueryWrapper<>();
-        queryCondition.select("COUNT(DISTINCT(OBJ_ID_)) as num,IBMS_SCENE_CODE_ as ibmsSceneCode").
+        queryCondition.select("COUNT(DISTINCT(OBJ_ID_)) as num,IBMS_SCENE_CODE_ as ibmsSceneCode, CLASS_CODE_ as classCode").
                 eq("PROJECT_ID_", projectId).
                 eq("GROUP_CODE_", groupCode).
                 eq("STATE_", alarmInfo.getState()).
@@ -345,7 +343,7 @@ public class LambdaQueryWrapperUtil {
         String projectId = alarmInfo.getProjectId();
         String groupCode = alarmInfo.getGroupCode();
         QueryWrapper<AlarmInfo> queryCondition = new QueryWrapper<>();
-        queryCondition.select("COUNT(DISTINCT(OBJ_ID_)) as num,IBMS_CLASS_CODE_ as ibmsClassCode").
+        queryCondition.select("COUNT(DISTINCT(OBJ_ID_)) as num,IBMS_CLASS_CODE_ as ibmsClassCode, CLASS_CODE_ as classCode").
                 eq("PROJECT_ID_", projectId).
                 eq("GROUP_CODE_", groupCode).
                 eq("STATE_", alarmInfo.getState()).
@@ -557,7 +555,7 @@ public class LambdaQueryWrapperUtil {
                     needTriggerTimeDesc = true;
                     // 开始时间
                 } else if ("triggerTime".equals(column) || "endTime".equals(column) || "level".equals(column) || "concern".equals(column)) {
-                    column = CaseFormat.LOWER_CAMEL.to(CaseFormat.LOWER_UNDERSCORE, column);
+                    column = CaseFormat.LOWER_CAMEL.to(CaseFormat.UPPER_UNDERSCORE, column) + "_";
                 } else {
                     throw new RuntimeException("不支持的排序规则: " + column);
                 }
@@ -665,8 +663,10 @@ public class LambdaQueryWrapperUtil {
         LambdaQueryWrapper<AlarmSegregate> queryCondition = new LambdaQueryWrapper<>();
         queryCondition.eq(AlarmSegregate::getGroupCode, alarmSegregate.getGroupCode())
                 .eq(AlarmSegregate::getProjectId, alarmSegregate.getProjectId())
-                .eq(AlarmSegregate::getItemId, alarmSegregate.getItemId())
-                .in(AlarmSegregate::getObjId, objIds);
+                .eq(AlarmSegregate::getItemId, alarmSegregate.getItemId());
+        if (CollectionUtils.isNotEmpty(objIds)) {
+            queryCondition.in(AlarmSegregate::getObjId, objIds);
+        }
         alarmSegregateService.getRepository().delete(queryCondition);
     }
 
@@ -899,5 +899,82 @@ public class LambdaQueryWrapperUtil {
         }
 
         return alarmDefineList;
+    }
+
+    public AlarmInfo updateAlarmInfo(BaseService<AlarmInfo> alarmRecordService, AlarmInfo oldAlarmInfo, AlarmRecordCommentVO alarmRecordCommentVO, Integer treatModel, Integer treatState, Integer nature) {
+        AlarmInfo newInfo = new AlarmInfo();
+        BeanUtils.copyProperties(oldAlarmInfo, newInfo);
+        newInfo.setOldState(oldAlarmInfo.getState());
+        newInfo.setOldNature(oldAlarmInfo.getNature());
+        newInfo.setOldTreatMode(oldAlarmInfo.getTreatMode());
+        newInfo.setOldTreatState(oldAlarmInfo.getTreatState());
+        newInfo.setNature(nature);
+        newInfo.setTreatMode(treatModel);
+        newInfo.setTreatState(treatState);
+
+        JSONArray comment = JsonUtil.parseJsonArray(oldAlarmInfo.getComment());
+        comment = comment == null ? new JSONArray() : comment;
+        comment.add(alarmRecordCommentVO);
+        newInfo.setComment(JsonUtil.toJsonString(comment));
+        // 更新现有的报警
+        alarmRecordService.updateById(newInfo);
+
+        return newInfo;
+    }
+
+    public void batchDeleteByPkIds(BaseService<AlarmSegregate> alarmSegregateService, List<String> pkIds) {
+        if (CollectionUtil.isNotEmpty(pkIds)) {
+            LambdaQueryWrapper<AlarmSegregate> queryWrapper = new QueryWrapper<AlarmSegregate>().lambda();
+            queryWrapper.in(AlarmSegregate::getId, pkIds);
+            alarmSegregateService.getRepository().delete(queryWrapper);
+        }
+    }
+
+    public List<AlarmOrderRecord> getAlarmOrderRecords(BaseService<AlarmOrderRecord> alarmOrderRecordService, IdsReqVO idsReqVO) {
+        QueryWrapper<AlarmOrderRecord> queryCondition = new QueryWrapper<>();
+        LambdaQueryWrapper<AlarmOrderRecord> in = queryCondition.lambda()
+                .in(AlarmOrderRecord::getAlarmId, idsReqVO.getIds());
+
+        return alarmOrderRecordService.list(in);
+    }
+
+    public int getCount(BaseService<AlarmInfo> alarmRecordService, AlarmRecordCreateVO createVO, String objId, String itemId) {
+        QueryWrapper<AlarmInfo> queryCondition = new QueryWrapper<>();
+        queryCondition.lambda()
+                .eq(AlarmInfo::getGroupCode, createVO.getGroupCode())
+                .eq(AlarmInfo::getProjectId, createVO.getProjectId())
+                .eq(AlarmInfo::getObjId, objId)
+                .eq(AlarmInfo::getItemId, itemId)
+                .eq(AlarmInfo::getState, AlarmStateEnum.NOT_STARTED.getType())
+                .ne(AlarmInfo::getTreatState, AlarmTreatStateEnum.COMPLETED.getType());
+
+        return alarmRecordService.count(queryCondition);
+    }
+
+    public AlarmOrderRecord getAlarmOrderRecord(BaseService<AlarmInfo> alarmRecordService, AlarmInfo record, AlarmRecordCommentVO alarmRecordCommentVO, String orderId, String workOrderType, String orderState, String orderStateDesc, String orderSource) {
+        AlarmOrderRecord alarmOrderRecord = new AlarmOrderRecord();
+        alarmOrderRecord.setGroupCode(record.getGroupCode());
+        alarmOrderRecord.setProjectId(record.getProjectId());
+        alarmOrderRecord.setAlarmId(record.getId());
+        alarmOrderRecord.setId(orderId);
+        alarmOrderRecord.setOrderType(workOrderType);
+        alarmOrderRecord.setOrderState(orderState);
+        alarmOrderRecord.setObjId(record.getObjId());
+        alarmOrderRecord.setItemId(record.getItemId());
+        alarmOrderRecord.setOrderStateDesc(orderStateDesc);
+        alarmOrderRecord.setOrderSource(orderSource);
+        alarmOrderRecord.setCreateTime(new Date());
+        alarmOrderRecord.setUpdateTime(new Date());
+        alarmOrderRecord.setRemark(alarmRecordCommentVO.getContent());
+
+        //查询报警信息
+        AlarmInfo alarmInfo = alarmRecordService.getById(record.getId());
+        alarmOrderRecord.setTriggerTime(alarmInfo.getTriggerTime().toLocalDate() + " " + alarmInfo.getTriggerTime().toLocalTime());
+        alarmOrderRecord.setSystemCode(alarmInfo.getIbmsSceneCode());
+        alarmOrderRecord.setClassCode(alarmInfo.getClassCode());
+        alarmOrderRecord.setItemGroupName(alarmInfo.getItemGroupName());
+        alarmOrderRecord.setItemGroupCode(alarmInfo.getItemGroupCode());
+
+        return alarmOrderRecord;
     }
 }

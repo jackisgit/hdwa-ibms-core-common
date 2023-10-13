@@ -95,6 +95,6 @@ public interface ConfigFeignClient {
     @PostMapping("/config/core/devicePointRelation/listByParams")
     List<ConfigSysModuleDto> listProjectModuleByParams(@RequestBody GroupProjectParam groupProjectParam);
 
-    @GetMapping(value = "/config/core/configModuleSys/listBySceneCode/{groupCode}/{projectId}/{sceneCode}")
+    @GetMapping(value = "/config/core/configSysModule/listBySceneCode/{groupCode}/{projectId}/{sceneCode}")
     JsonResult<?> listBySceneCode(@PathVariable("groupCode") String groupCode, @PathVariable("projectId") String projectId, @PathVariable("sceneCode") String sceneCode);
 }

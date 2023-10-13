@@ -49,6 +49,9 @@ public class WorkOrderUtil {
     @Resource
     private DmpFeignClient dmpFeignClient;
 
+    @Resource
+    private LambdaQueryWrapperUtil lambdaQueryWrapperUtil;
+
     /**
      * 返回需要发送给工单的请求参数
      */
@@ -522,5 +525,52 @@ public class WorkOrderUtil {
         }
 
         param.put(AlarmToWorkOrderConstant.PARAM_FWSQYXJ, level);
+    }
+
+    /**
+     * 获取工单类型和工单ID的映射关系，方便界面回显
+     */
+    public Map<String, String> getWorkOrderTypes(BaseService<AlarmOrderConfig> alarmOrderConfigService, String groupCode, String projectId) {
+        HashMap<String, String> res = new HashMap<>();
+        AlarmOrderConfig workerOrderConfig = this.lambdaQueryWrapperUtil.queryWorkOrderTypeByProject(alarmOrderConfigService, projectId);
+        if (workerOrderConfig == null || !WorkOrderTypeEnum.FM.getType().equals(workerOrderConfig.getWorkerOrderType())
+                || StrUtil.isBlank(workerOrderConfig.getBaseUrl())) {
+            log.error("没有配置标准工单的地址:groupCode:{},projectId:{}", groupCode, projectId);
+            return res;
+        }
+        String queryUrl = workerOrderConfig.getBaseUrl() + FmAlarmToWorkOrderConstant.QUERY_ALL_WORK_ORDER_TYPE_LIST;
+        JSONObject param = new JSONObject();
+        //目前，FM工单类型都是集团级别的,无需传projectId
+        param.put(CommonConstant.GROUP_CODE, groupCode);
+        param.put(CommonConstant.PERSON_ID, SystemConstant.SYSTEM_ID);
+        param.put(CommonConstant.USER_ID, SystemConstant.SYSTEM_ID);
+        String responseStr = null;
+        try {
+            responseStr = HttpUtil.createPost(queryUrl)
+                    .body(param.toJSONString(),
+                    ContentType.APPLICATION_JSON.toString())
+                    .timeout(CommonConstant.API_REQUEST_TIMEOUT)
+                    .execute()
+                    .body();
+        } catch (Exception e) {
+            log.error(e.getMessage(), e);
+        }
+        JSONArray workTypeArr;
+        //解析结果集合
+        if (StringUtils.isNotBlank(responseStr)) {
+            JSONObject rep = JSONObject.parseObject(responseStr);
+            workTypeArr = rep.getJSONArray(ExtraCommonConstant.CONTENT);
+        } else {
+            //接口不通先使用模拟数据
+            workTypeArr = JSONArray.parseArray(JSONObject.toJSONString(this.initTestData()));
+        }
+        if (workTypeArr != null && workTypeArr.size() > 0) {
+            for (int i = 0; i < workTypeArr.size(); i++) {
+                JSONObject obj = workTypeArr.getJSONObject(i);
+                res.put(obj.getString(CommonConstant.PLAN_ID), obj.getString(CommonConstant.PLAN_NAME));
+            }
+        }
+
+        return res;
     }
 }

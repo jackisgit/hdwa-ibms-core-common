@@ -11,6 +11,8 @@ import lombok.*;
 @Setter
 @ToString
 @Builder
+@AllArgsConstructor
+@NoArgsConstructor
 public class AlarmRecordHandlerReqVO {
 
     @ApiModelProperty(name = "userId", value = "用户id", required = true)

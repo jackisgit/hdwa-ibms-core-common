@@ -224,6 +224,8 @@ public interface CommonConstant {
 
     int API_REQUEST_TIMEOUT = 5 * 1000;
 
+    int ONE_THOUSAND = 1000;
+
     String BEGIN_DATE = "beginDate";
 
     String END_DATE = "endDate";
@@ -357,4 +359,8 @@ public interface CommonConstant {
     String ITEM_GROUP_NAME = "itemGroupName";
 
     String EIGHT_ZONE_OFF_SET = "+8";
+
+    String SUCCESS_DESC2 = "*成功";
+
+    String FAIL_DESC2 = "*失败";
 }

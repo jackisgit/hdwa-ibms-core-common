@@ -2,6 +2,7 @@ package com.redxun.core.entity.alarm.response;
 
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.redxun.core.constant.alarm.AlarmStateEnum;
 import com.redxun.core.entity.alarm.ConditionVO;
 import io.swagger.annotations.ApiModelProperty;
@@ -102,11 +103,13 @@ public class AlarmRecordPageResVO {
     /**
      * 生效开始时间
      */
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime effectStartTime;
 
     /**
      * 生效结束时间
      */
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime effectEndTime;
 
     /**
@@ -137,11 +140,13 @@ public class AlarmRecordPageResVO {
     /**
      * 报警触发时间
      */
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime triggerTime;
 
     /**
      * 恢复时间
      */
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime endTime;
 
     /**

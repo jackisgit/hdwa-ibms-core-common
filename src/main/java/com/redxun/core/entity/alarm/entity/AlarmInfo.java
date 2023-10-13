@@ -20,6 +20,7 @@ import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.redxun.common.base.entity.BaseExtEntity;
 import lombok.Getter;
 import lombok.Setter;
@@ -99,11 +100,13 @@ public class AlarmInfo extends BaseExtEntity<String> {
     private String endInfo;
     //报警触发时间
     @TableField(value = "TRIGGER_TIME_")
-    @JSONField(format = "yyyyMMddHHmmss")
+    //@JSONField(format = "yyyyMMddHHmmss")
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime triggerTime;
     //恢复时间
     @TableField(value = "END_TIME_")
-    @JSONField(format = "yyyyMMddHHmmss")
+    //@JSONField(format = "yyyyMMddHHmmss")
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime endTime;
     //补充说明
     @TableField(value = "SUPPLEMENT_")

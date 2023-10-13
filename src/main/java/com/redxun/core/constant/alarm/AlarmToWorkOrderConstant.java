@@ -84,7 +84,7 @@ public class AlarmToWorkOrderConstant {
     /*
      * 报修人
      */
-    public static final String REPAIR_PERSON = "lijibin3";
+    public static final String REPAIR_PERSON = "weibo25";
 
     /*
      * 返回参数：RETCODE

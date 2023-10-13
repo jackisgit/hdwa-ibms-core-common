@@ -3,9 +3,18 @@ package com.redxun.core.util.alarm;
 import cn.hutool.core.util.ObjectUtil;
 import com.alibaba.fastjson.JSONObject;
 import com.redxun.core.cache.alarm.AlarmInfoCache;
+import com.redxun.core.constant.alarm.LocalCache;
+import com.redxun.core.entity.alarm.AlarmDefinePageVO;
 import com.redxun.core.entity.alarm.AlarmDefineVO;
+import com.redxun.core.entity.alarm.ConditionVO;
+import com.redxun.core.entity.alarm.entity.AlarmDefine;
+import com.redxun.core.entity.alarm.entity.AlarmItemProject;
+import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.BeanUtils;
 
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
@@ -62,4 +71,28 @@ public class AlarmDefineUtil {
 			AlarmInfoCache.isolationAlarmDefinitionById(alarmConfig);
         }
 	}
+
+    /**
+     * page公共处理
+     */
+    public static AlarmDefinePageVO convertCommonPage(AlarmDefine alarmDefine, Map<String, String> workOrderTypeMap, AlarmItemProject alarmItem) {
+        AlarmDefinePageVO alarmDefinePageVo = new AlarmDefinePageVO();
+        BeanUtils.copyProperties(alarmDefine, alarmDefinePageVo);
+        alarmDefinePageVo.setLevelDesc(LocalCache.ALARM_LEVEL_CACHE.get(alarmDefine.getLevel()));
+        if (alarmItem != null) {
+            ConditionVO itemConditionDto = JsonUtil.parseJson(alarmItem.getCondition(), ConditionVO.class);
+            ConditionVO configConditionDto = JsonUtil.parseJson(alarmDefine.getCondition(), ConditionVO.class);
+            alarmDefinePageVo.setWhetherUpdateCondition(!Objects.equals(alarmItem.getLevel(), alarmDefine.getLevel()) ||
+                    !Objects.equals(alarmItem.getConcern(), alarmDefine.getConcern()) ||
+                    !Objects.equals(itemConditionDto.getTrigger(), configConditionDto.getTrigger()) ||
+                    !Objects.equals(itemConditionDto.getEffectTime(), configConditionDto.getEffectTime()) ||
+                    !Objects.equals(itemConditionDto.getTriggerUphold(), configConditionDto.getTriggerUphold()));
+        }
+        //根据工单ID获取工单（转译工单类型）
+        if (StringUtils.isNotBlank(alarmDefine.getWorkOrderType()) && StringUtils.isNotBlank(workOrderTypeMap.get(alarmDefine.getWorkOrderType()))) {
+            alarmDefinePageVo.setWorkOrderTypeName(workOrderTypeMap.get(alarmDefine.getWorkOrderType()));
+        }
+
+        return alarmDefinePageVo;
+    }
 }
