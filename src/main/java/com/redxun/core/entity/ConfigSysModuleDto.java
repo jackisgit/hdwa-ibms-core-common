@@ -1,7 +1,10 @@
 
 package com.redxun.core.entity;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.Data;
+
+import java.util.List;
 
 
 /**
@@ -11,6 +14,7 @@ import lombok.Data;
  * @date 2023/9/5 9:12 AM
  */
 @Data
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class ConfigSysModuleDto {
 
     //主键
@@ -31,6 +35,8 @@ public class ConfigSysModuleDto {
     private String sysName;
     //所属系统ID
     private String sysId;
+
+    private List<ConfigSysModuleDto> children;
 }
 
 
