@@ -764,9 +764,16 @@ public class LambdaQueryWrapperUtil {
 
     public List<AlarmTrigger> getAlarmTriggers(BaseService<AlarmTrigger> alarmTriggerService, AlarmTrigger alarmTrigger, ConfigExcelVersion configExcelVersion) {
         LambdaQueryWrapper<AlarmTrigger> queryCondition = new LambdaQueryWrapper<>();
-        queryCondition.eq(AlarmTrigger::getIbmsSceneCode, alarmTrigger.getIbmsSceneCode());
-        queryCondition.eq(AlarmTrigger::getIbmsClassCode, alarmTrigger.getIbmsClassCode());
-        queryCondition.eq(AlarmTrigger::getCategoryGroupCode, alarmTrigger.getCategoryGroupCode());
+        if (com.redxun.common.tool.StringUtils.isNotBlank(alarmTrigger.getIbmsSceneCode())) {
+            queryCondition.eq(AlarmTrigger::getIbmsSceneCode, alarmTrigger.getIbmsSceneCode());
+        }
+        if (com.redxun.common.tool.StringUtils.isNotBlank(alarmTrigger.getIbmsClassCode())) {
+            queryCondition.eq(AlarmTrigger::getIbmsClassCode, alarmTrigger.getIbmsClassCode());
+        }
+        if (com.redxun.common.tool.StringUtils.isNotBlank(alarmTrigger.getCategoryGroupCode())) {
+            queryCondition.eq(AlarmTrigger::getCategoryGroupCode, alarmTrigger.getCategoryGroupCode());
+        }
+
         queryCondition.eq(AlarmTrigger::getValid, NumberUtils.INTEGER_ONE);
 
         if (com.redxun.common.tool.StringUtils.isNotBlank(alarmTrigger.getVersionId())) {
@@ -882,6 +889,7 @@ public class LambdaQueryWrapperUtil {
                 newAlarmDefine.setCreateTime(new Date());
                 newAlarmDefine.setCreateUser(alarmDefineBatchSaveVO.getUserId());
             }
+            newAlarmDefine.setCondition(JsonUtil.toJsonString(alarmDefineBatchSaveVO.getCondition()));
             // 空间信息
             JSONObject locationVO = equipPositionMap.get(objId);
             if (locationVO != null) {
@@ -895,6 +903,7 @@ public class LambdaQueryWrapperUtil {
             newAlarmDefine.setClassStatus(alarmDefineBatchSaveVO.getClassStatus());
             newAlarmDefine.setLocalName(DmpResponseUtil.getLocalName(object));
             newAlarmDefine.setLocalId(DmpResponseUtil.getLocalId(object));
+            // 增加默认
             alarmDefineList.add(newAlarmDefine);
         }
 
