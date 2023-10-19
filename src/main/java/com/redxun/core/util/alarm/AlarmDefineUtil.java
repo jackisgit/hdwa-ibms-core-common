@@ -78,6 +78,7 @@ public class AlarmDefineUtil {
     public static AlarmDefinePageVO convertCommonPage(AlarmDefine alarmDefine, Map<String, String> workOrderTypeMap, AlarmItemProject alarmItem) {
         AlarmDefinePageVO alarmDefinePageVo = new AlarmDefinePageVO();
         BeanUtils.copyProperties(alarmDefine, alarmDefinePageVo);
+        alarmDefinePageVo.setCondition(JsonUtil.parseJson(alarmDefine.getCondition(), ConditionVO.class));
         alarmDefinePageVo.setLevelDesc(LocalCache.ALARM_LEVEL_CACHE.get(alarmDefine.getLevel()));
         if (alarmItem != null) {
             ConditionVO itemConditionDto = JsonUtil.parseJson(alarmItem.getCondition(), ConditionVO.class);

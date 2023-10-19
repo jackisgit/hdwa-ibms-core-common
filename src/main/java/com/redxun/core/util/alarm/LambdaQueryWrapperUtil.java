@@ -304,7 +304,7 @@ public class LambdaQueryWrapperUtil {
                 // 默认查询有效的数据
                 .eq(AlarmType::getValid, 1)
                 // 筛选报警类型分组名称
-                .eq(com.redxun.common.tool.StringUtils.isNotBlank(alarmType.getCategoryGroupName()), AlarmType::getCategoryGroupName, alarmType.getCategoryGroupName())
+                .like(com.redxun.common.tool.StringUtils.isNotBlank(alarmType.getCategoryGroupName()), AlarmType::getCategoryGroupName, alarmType.getCategoryGroupName())
                 .orderByAsc(AlarmType::getSequence);
         List<AlarmType> list = alarmTypeService.list(queryCondition);
 
