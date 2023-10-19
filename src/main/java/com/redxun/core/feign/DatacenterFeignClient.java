@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import javax.validation.Valid;
 import java.util.List;
 
-@FeignClient(name = "hdwa-ibms-datacenter")
+@FeignClient(name = "hdwa-ibms-monitor")
 public interface DatacenterFeignClient {
 
     /*---------------------------新表w_device_point_relation 原表device_point_relation---------------------------------*/
@@ -21,7 +21,7 @@ public interface DatacenterFeignClient {
      * @author cgd
      * @date 2023/9/12 5:02 PM
      */
-    @PostMapping("/datacenter/device/findPointValueListFeign")
+    @PostMapping("/monitor/device/findPointValueListFeign")
     List<ProjectPointDto> findDevicePointListFeign(@Valid @RequestBody ProjectDeviceDto projectDeviceDto);
 
 
