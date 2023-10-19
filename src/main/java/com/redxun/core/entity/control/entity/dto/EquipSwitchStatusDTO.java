@@ -41,6 +41,9 @@ public class EquipSwitchStatusDTO implements Serializable {
     @ApiModelProperty("设备开启数量")
     private Integer openCount;
 
+    @ApiModelProperty("设备报警数量")
+    private Integer alarmCount;
+
     @JsonIgnore
     private List<String> equipIdList;
 

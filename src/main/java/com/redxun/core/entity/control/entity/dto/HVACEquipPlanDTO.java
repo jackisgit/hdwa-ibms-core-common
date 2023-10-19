@@ -28,8 +28,8 @@ public class HVACEquipPlanDTO {
     @ApiModelProperty(value = "日程描述")
     private String planDesc;
 
-    @ApiModelProperty(value = "逻辑分组id")
-    private String groupId;
+//    @ApiModelProperty(value = "逻辑分组id")
+//    private String groupId;
 
     @ApiModelProperty(value = "逻辑分组名称")
     private String groupName;
