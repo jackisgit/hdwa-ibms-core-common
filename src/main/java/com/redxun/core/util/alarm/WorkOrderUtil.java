@@ -498,7 +498,7 @@ public class WorkOrderUtil {
     }
 
     public void setOrderReqParam(AlarmInfoVO alarmInfoVO, String workerOrderId, JSONObject param, JSONObject objectInfo, Map<String, String> projectRelationInfo) {
-        param.put(AlarmToWorkOrderConstant.PARAM_SITEID, projectRelationInfo.get(alarmInfoVO.getProjectId()));
+        param.put(AlarmToWorkOrderConstant.PARAM_SITEID, projectRelationInfo.get("wdPlazaid"));
         param.put(AlarmToWorkOrderConstant.PARAM_LYRWBH, workerOrderId);
         //报修服务来源
         param.put(AlarmToWorkOrderConstant.PARAM_WTLY, AlarmToWorkOrderConstant.RESOURCE_FROM);

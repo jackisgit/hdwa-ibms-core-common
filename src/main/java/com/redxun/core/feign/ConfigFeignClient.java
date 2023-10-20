@@ -56,7 +56,7 @@ public interface ConfigFeignClient {
      * @author cgd
      * @date 2023/9/4 8:34 PM
      */
-    @GetMapping("/config/core/projectRelation/getProjectMap")
+    @GetMapping("/config/core/projectRelation/getProjectInfo")
     Map<String, String> getProjectRelationInfo(@RequestParam(value = "projectId") String projectId);
 
 
