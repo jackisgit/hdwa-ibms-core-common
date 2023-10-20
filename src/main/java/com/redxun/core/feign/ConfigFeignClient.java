@@ -95,7 +95,7 @@ public interface ConfigFeignClient {
      * @author cgd
      * @date 2023/9/5 9:47 AM
      */
-    @PostMapping("/config/core/devicePointRelation/listByParams")
+    @PostMapping("/config/core/configSysModule/listByParams")
     List<ConfigSysModuleDto> listProjectModuleByParams(@RequestBody GroupProjectParam groupProjectParam);
 
     /**
