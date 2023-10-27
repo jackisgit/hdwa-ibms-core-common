@@ -1,5 +1,6 @@
 package com.redxun.core.feign;
 
+import com.alibaba.fastjson.JSONObject;
 import com.redxun.common.base.entity.JsonResult;
 import com.redxun.core.dto.QueryReportHistoryCurveAvgDTO;
 import com.redxun.core.dto.SystemOperationLogSaveDto;
@@ -25,5 +26,9 @@ public interface SystemLogFeignClient {
     @ApiOperation(value = "环境品质平均历史曲线图", notes = "环境品质平均历史曲线图")
     @PostMapping(value = "/monitor/core/reportForm/curveAvg", produces = "application/json")
     JsonResult queryReportHistoryCureAvg(@RequestBody QueryReportHistoryCurveAvgDTO queryReportHistoryCurveDto);
+
+    @ApiOperation(value = "天气", notes = "天气")
+    @PostMapping(value = "/monitor/core/staticFiles/queryWeather", produces = "application/json")
+    JsonResult queryWeather(@RequestBody JSONObject param);
 
 }

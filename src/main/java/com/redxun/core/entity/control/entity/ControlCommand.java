@@ -118,13 +118,13 @@ public class ControlCommand extends BaseExtEntity<String> {
      * 设备名称
      */
     @TableField(exist = false)
-    private String objName;
+    private String localName;
 
-//    /**
-//     * 设备编码
-//     */
-//    @TableField(exist = false)
-//    private String localId;
+    /**
+     * 设备编码
+     */
+    @TableField(exist = false)
+    private String localId;
 
     /**
      * 逻辑编组名称
