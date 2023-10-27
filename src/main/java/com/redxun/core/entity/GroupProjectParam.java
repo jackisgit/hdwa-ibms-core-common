@@ -27,4 +27,7 @@ public class GroupProjectParam {
 
     @ApiModelProperty(value = "设备类型编码")
     private String classCode;
+
+    //类型 设备：equipment  系统：system
+    private String objType;
 }
