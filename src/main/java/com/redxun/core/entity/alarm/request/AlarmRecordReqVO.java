@@ -99,13 +99,11 @@ public class AlarmRecordReqVO {
      */
     @ApiModelProperty(value = "处理状态")
     private Integer treatState;
-
     /**
      * 处理状态，集合
      */
     @ApiModelProperty(value = "处理状态，集合")
     private Set<Integer> treatStates;
-
     /**
      * 触发值信息
      */
@@ -251,3 +249,4 @@ public class AlarmRecordReqVO {
     @NotBlank(message = "groupCode不能为空")
     private String groupCode;
 }
+
