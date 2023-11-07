@@ -3,7 +3,7 @@ package com.redxun.core.util.alarm;
 import cn.hutool.core.util.StrUtil;
 import com.alibaba.fastjson.JSONObject;
 import com.redxun.core.constant.alarm.*;
-import com.redxun.core.entity.SystemOperationLogSaveDto;
+import com.redxun.core.dto.SystemOperationLogSaveDto;
 import com.redxun.core.entity.alarm.*;
 import com.redxun.core.entity.alarm.entity.AlarmInfo;
 import com.redxun.core.entity.alarm.entity.AlarmItemProject;
@@ -175,7 +175,7 @@ public class OperatorLogUtil {
         return alarmPushMessage;
     }
 
-    public static SystemOperationLogSaveDto getSystemOperationLogSaveDto(ConditionReqVO conditionCreateDto, AlarmItemProject alarmItem) {
+    public static com.redxun.core.dto.SystemOperationLogSaveDto getSystemOperationLogSaveDto(ConditionReqVO conditionCreateDto, AlarmItemProject alarmItem) {
         //解析条件
         String userLog = StrUtil.format("user新增自定义报警：【{}】【{}】【{}】，设定报警级别为：【{}】；是否重点关注报警：【{}】",
                 alarmItem.getIbmsSceneName(),
@@ -207,7 +207,7 @@ public class OperatorLogUtil {
         sb.append("s".equals(conditionVO.getTriggerLastTimeUnit()) ? "秒" : "m".equals(conditionVO.getTriggerLastTimeUnit()) ? "分" : "时");
         userLog += sb.toString();
 
-        SystemOperationLogSaveDto systemOperationLogSaveDto = OperatorLogUtil.fillLogDto(conditionCreateDto.getGroupCode(), conditionCreateDto.getProjectId(), conditionCreateDto.getUserId(), LogSourceEnum.user, SystemTypeEnum.XZBJDY, ModuleEnum.alarmdefinition, userLog);
+        com.redxun.core.dto.SystemOperationLogSaveDto systemOperationLogSaveDto = OperatorLogUtil.fillLogDto(conditionCreateDto.getGroupCode(), conditionCreateDto.getProjectId(), conditionCreateDto.getUserId(), LogSourceEnum.user, SystemTypeEnum.XZBJDY, ModuleEnum.alarmdefinition, userLog);
         systemOperationLogSaveDto.setIbmsClassCode(alarmItem.getIbmsClassCode());
         systemOperationLogSaveDto.setIbmsClassName(alarmItem.getIbmsClassName());
         systemOperationLogSaveDto.setIbmsSceneCode(alarmItem.getIbmsSceneCode());
