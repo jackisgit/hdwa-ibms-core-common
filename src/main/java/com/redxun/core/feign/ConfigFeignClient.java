@@ -105,6 +105,7 @@ public interface ConfigFeignClient {
     @PostMapping("/config/core/configSysModule/treeList/feign")
     List<ConfigSysModuleDto> findConfigSysModuleTreeListFeign(@RequestBody GroupProjectParam groupProjectParam);
 
+
     @GetMapping(value = "/config/core/configSysModule/listBySceneCode/{groupCode}/{projectId}/{sceneCode}")
     JsonResult<?> listBySceneCode(@PathVariable("groupCode") String groupCode, @PathVariable("projectId") String projectId, @PathVariable("sceneCode") String sceneCode);
 }
