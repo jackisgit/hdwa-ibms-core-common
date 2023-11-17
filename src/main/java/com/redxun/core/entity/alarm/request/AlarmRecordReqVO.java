@@ -251,3 +251,4 @@ public class AlarmRecordReqVO {
     @NotBlank(message = "groupCode不能为空")
     private String groupCode;
 }
+

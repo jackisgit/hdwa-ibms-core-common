@@ -32,3 +32,4 @@ public interface SystemLogFeignClient {
     JsonResult queryWeather(@RequestBody JSONObject param);
 
 }
+
