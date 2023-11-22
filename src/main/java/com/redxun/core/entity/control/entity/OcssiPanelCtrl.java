@@ -103,6 +103,9 @@ public class OcssiPanelCtrl extends BaseExtEntity<String> {
     private String typeName;            // 组件名称
 
     @TableField(exist = false)
+    private String typeCode;            // 组件类型
+
+    @TableField(exist = false)
     private String layoutName;            // 布局名称
 
 
