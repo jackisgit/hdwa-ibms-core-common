@@ -36,7 +36,7 @@ public class OcssiConfigfocusMonitor extends BaseExtEntity<String> {
     }
 
     //主键
-    @TableId(value = "ID_",type = IdType.INPUT)
+    @TableId(value = "ID_", type = IdType.ASSIGN_UUID)
 	private String id;
 
     //前端面板控制表ID
