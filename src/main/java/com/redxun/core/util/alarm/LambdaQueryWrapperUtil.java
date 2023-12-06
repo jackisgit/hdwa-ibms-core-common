@@ -161,22 +161,21 @@ public class LambdaQueryWrapperUtil {
         }
     }
 
-    public LambdaQueryChainWrapper<AlarmInfo> getAlarmInfoLambdaQueryChainWrapper(BaseService<AlarmInfo> alarmRecordService, AlarmRecordPageReqVO alarmRecordPageReqVO, String groupCode, String projectId) {
+    public LambdaQueryChainWrapper<AlarmInfo> getAlarmInfoLambdaQueryChainWrapper(BaseService<AlarmInfo> alarmRecordService, AlarmRecordPageReqVO alarmRecordPageReqVO, String projectId) {
         LambdaQueryChainWrapper<AlarmInfo> queryWrapper = alarmRecordService.lambdaQuery()
                 .eq(AlarmInfo::getProjectId, projectId)
-                .eq(AlarmInfo::getGroupCode, groupCode)
+                .eq(alarmRecordPageReqVO.getClassStatus() != null, AlarmInfo::getClassStatus, alarmRecordPageReqVO.getClassStatus())
+                .eq(alarmRecordPageReqVO.getState() != null, AlarmInfo::getState, alarmRecordPageReqVO.getState())
+                .eq(alarmRecordPageReqVO.getTreatMode() != null, AlarmInfo::getTreatMode, alarmRecordPageReqVO.getTreatMode())
+                .eq(alarmRecordPageReqVO.getIbmsSceneCode() != null, AlarmInfo::getIbmsSceneCode, alarmRecordPageReqVO.getIbmsSceneCode())
+                .eq(alarmRecordPageReqVO.getIbmsClassCode() != null, AlarmInfo::getIbmsClassCode, alarmRecordPageReqVO.getIbmsClassCode())
                 .eq(alarmRecordPageReqVO.getConcern() != null, AlarmInfo::getConcern, alarmRecordPageReqVO.getConcern())
                 .eq(StrUtil.isNotBlank(alarmRecordPageReqVO.getLevel()), AlarmInfo::getLevel, alarmRecordPageReqVO.getLevel())
                 .eq(alarmRecordPageReqVO.getNature() != null, AlarmInfo::getNature, alarmRecordPageReqVO.getNature())
-                .eq(alarmRecordPageReqVO.getState() != null, AlarmInfo::getState, alarmRecordPageReqVO.getState())
-                .eq(alarmRecordPageReqVO.getTreatMode() != null, AlarmInfo::getTreatMode, alarmRecordPageReqVO.getTreatMode())
-                .eq(alarmRecordPageReqVO.getIbmsClassCode() != null, AlarmInfo::getIbmsClassCode, alarmRecordPageReqVO.getIbmsClassCode())
-                .eq(alarmRecordPageReqVO.getIbmsSceneCode() != null, AlarmInfo::getIbmsSceneCode, alarmRecordPageReqVO.getIbmsSceneCode())
                 .eq(StringUtils.isNotBlank(alarmRecordPageReqVO.getItemId()), AlarmInfo::getItemId, alarmRecordPageReqVO.getItemId())
                 .eq(StringUtils.isNotBlank(alarmRecordPageReqVO.getItemGroupCode()), AlarmInfo::getItemGroupCode, alarmRecordPageReqVO.getItemGroupCode())
                 .eq(StringUtils.isNotBlank(alarmRecordPageReqVO.getObjId()), AlarmInfo::getObjId, alarmRecordPageReqVO.getObjId())
                 .le(StrUtil.isNotBlank(alarmRecordPageReqVO.getEndTime()), AlarmInfo::getTriggerTime, alarmRecordPageReqVO.getEndTime())
-                .eq(alarmRecordPageReqVO.getClassStatus() != null, AlarmInfo::getClassStatus, alarmRecordPageReqVO.getClassStatus())
                 .ge(StrUtil.isNotBlank(alarmRecordPageReqVO.getStartTime()), AlarmInfo::getTriggerTime, alarmRecordPageReqVO.getStartTime())
                 .eq(AlarmInfo::getValid, INTEGER_ONE)
                 .eq(alarmRecordPageReqVO.getClassCode() != null, AlarmInfo::getClassCode, alarmRecordPageReqVO.getClassCode())
@@ -523,9 +522,9 @@ public class LambdaQueryWrapperUtil {
      * 组装出实时报警记录查询的queryWrapper
      */
     public LambdaQueryChainWrapper<AlarmInfo> getLambdaQueryChainWrapper(BaseService<AlarmInfo> alarmRecordService, AlarmRecordPageReqVO alarmRecordPageReqVO) {
-        String groupCode = alarmRecordPageReqVO.getGroupCode();
+        //String groupCode = alarmRecordPageReqVO.getGroupCode();
         String projectId = alarmRecordPageReqVO.getProjectId();
-        LambdaQueryChainWrapper<AlarmInfo> queryWrapper = getAlarmInfoLambdaQueryChainWrapper(alarmRecordService, alarmRecordPageReqVO, groupCode, projectId);
+        LambdaQueryChainWrapper<AlarmInfo> queryWrapper = getAlarmInfoLambdaQueryChainWrapper(alarmRecordService, alarmRecordPageReqVO, projectId);
         // 实时报警的状态处理
         setActualAlarmStatus(queryWrapper, alarmRecordPageReqVO.getState(), alarmRecordPageReqVO.getTreatState());
 
@@ -559,14 +558,14 @@ public class LambdaQueryWrapperUtil {
                 } else {
                     throw new RuntimeException("不支持的排序规则: " + column);
                 }
-                orderPart.append(column).append(" ").append(order.isAsc() ? "ASC" : "DESC").append(" ,");
+                orderPart.append(column).append(" ").append(order.isAsc() ? "ASC" : "DESC");
 
                 if (needTriggerTimeDesc) {
-                    orderPart.append("TRIGGER_TIME_  DESC ,");
+                    orderPart.append(", TRIGGER_TIME_  DESC");
                 }
             }
 
-            orderPart.append("ID_ DESC");
+            //orderPart.append("ID_ DESC");
 
             queryWrapper.last(orderPart.toString());
             alarmRecordPageReqVO.setOrders(Collections.emptyList());
