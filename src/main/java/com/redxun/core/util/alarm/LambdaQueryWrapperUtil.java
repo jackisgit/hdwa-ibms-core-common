@@ -162,12 +162,21 @@ public class LambdaQueryWrapperUtil {
     }
 
     public LambdaQueryChainWrapper<AlarmInfo> getAlarmInfoLambdaQueryChainWrapper(BaseService<AlarmInfo> alarmRecordService, AlarmRecordPageReqVO alarmRecordPageReqVO, String projectId) {
+
+        String[] ibmsClassCode = null;
+        if (alarmRecordPageReqVO.getIbmsSceneCode() != null && alarmRecordPageReqVO.getIbmsSceneCode().contains(",")) {
+            ibmsClassCode = alarmRecordPageReqVO.getIbmsSceneCode().split(",");
+        }
+
         LambdaQueryChainWrapper<AlarmInfo> queryWrapper = alarmRecordService.lambdaQuery()
                 .eq(AlarmInfo::getProjectId, projectId)
                 .eq(alarmRecordPageReqVO.getClassStatus() != null, AlarmInfo::getClassStatus, alarmRecordPageReqVO.getClassStatus())
                 .eq(alarmRecordPageReqVO.getState() != null, AlarmInfo::getState, alarmRecordPageReqVO.getState())
                 .eq(alarmRecordPageReqVO.getTreatMode() != null, AlarmInfo::getTreatMode, alarmRecordPageReqVO.getTreatMode())
-                .eq(alarmRecordPageReqVO.getIbmsSceneCode() != null, AlarmInfo::getIbmsSceneCode, alarmRecordPageReqVO.getIbmsSceneCode())
+                //没有,代表是单个系统查询
+                .eq(alarmRecordPageReqVO.getIbmsSceneCode() != null && !alarmRecordPageReqVO.getIbmsSceneCode().contains(","), AlarmInfo::getIbmsSceneCode, alarmRecordPageReqVO.getIbmsSceneCode())
+                //有,代表多个系统查询
+                .in(ibmsClassCode != null, AlarmInfo::getIbmsSceneCode, ibmsClassCode)
                 .eq(alarmRecordPageReqVO.getIbmsClassCode() != null, AlarmInfo::getIbmsClassCode, alarmRecordPageReqVO.getIbmsClassCode())
                 .eq(alarmRecordPageReqVO.getConcern() != null, AlarmInfo::getConcern, alarmRecordPageReqVO.getConcern())
                 .eq(StrUtil.isNotBlank(alarmRecordPageReqVO.getLevel()), AlarmInfo::getLevel, alarmRecordPageReqVO.getLevel())
@@ -492,7 +501,6 @@ public class LambdaQueryWrapperUtil {
 //
 //        return alarmRecordPageResVO;
 //    }
-
     public Integer getAlarmCount(BaseService<AlarmInfo> alarmRecordService, String projectId, String itemId, String objId, String endTime, String startTime) {
         return alarmRecordService.lambdaQuery()
                 .eq(StrUtil.isNotBlank(projectId), AlarmInfo::getProjectId, projectId)
@@ -522,7 +530,6 @@ public class LambdaQueryWrapperUtil {
      * 组装出实时报警记录查询的queryWrapper
      */
     public LambdaQueryChainWrapper<AlarmInfo> getLambdaQueryChainWrapper(BaseService<AlarmInfo> alarmRecordService, AlarmRecordPageReqVO alarmRecordPageReqVO) {
-        //String groupCode = alarmRecordPageReqVO.getGroupCode();
         String projectId = alarmRecordPageReqVO.getProjectId();
         LambdaQueryChainWrapper<AlarmInfo> queryWrapper = getAlarmInfoLambdaQueryChainWrapper(alarmRecordService, alarmRecordPageReqVO, projectId);
         // 实时报警的状态处理
@@ -657,7 +664,7 @@ public class LambdaQueryWrapperUtil {
                 .count();
     }
 
-    public void deleteAlarmSegregate (BaseService<AlarmSegregate> alarmSegregateService, AlarmSegregate alarmSegregate, Set<String> objIds) {
+    public void deleteAlarmSegregate(BaseService<AlarmSegregate> alarmSegregateService, AlarmSegregate alarmSegregate, Set<String> objIds) {
         // 正常，删除报警隔离详情
         LambdaQueryWrapper<AlarmSegregate> queryCondition = new LambdaQueryWrapper<>();
         queryCondition.eq(AlarmSegregate::getGroupCode, alarmSegregate.getGroupCode())
