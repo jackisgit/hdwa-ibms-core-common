@@ -24,11 +24,11 @@ public class AlarmItemDetailResVO {
     //报警等级
     private String level;
     //是否重点关注
-    private Short concern;
+    private Integer concern;
     //屏蔽状态（1：不屏蔽，0：屏蔽）
-    private Short open;
+    private Integer open;
     //是否自定义
-    private Short userDefined;
+    private Integer userDefined;
     //备注
     private String remark;
     //创建用户

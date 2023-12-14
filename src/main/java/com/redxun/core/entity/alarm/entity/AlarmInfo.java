@@ -143,7 +143,7 @@ public class AlarmInfo extends BaseExtEntity<String> {
     private String spaceId;
     //报警来源，0-本方，1-三方
     @TableField(value = "ALARM_SOURCE_")
-    private Short alarmSource;
+    private Integer alarmSource;
     //报警分类分组编码
     @TableField(value = "ITEM_GROUP_CODE_")
     private String itemGroupCode;

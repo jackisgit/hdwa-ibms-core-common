@@ -78,7 +78,7 @@ public class LogicalGrouping extends BaseExtEntity<String> {
 
     //展示顺序
     @TableField(value = "sequence_")
-    private Short sequence;
+    private Integer sequence;
 
     //编组下对象数量
     @TableField(value = "obj_num_")
@@ -86,7 +86,7 @@ public class LogicalGrouping extends BaseExtEntity<String> {
 
     //有效状态
     @TableField(value = "valid_")
-    private Short valid;
+    private Integer valid;
 
     //编组扩展字段
     @TableField(value = "group_extra_", jdbcType = JdbcType.VARCHAR, typeHandler = FastjsonTypeHandler.class)
@@ -98,7 +98,7 @@ public class LogicalGrouping extends BaseExtEntity<String> {
 
     //状态
     @TableField(value = "DELETED_")
-    private Short deleted;
+    private Integer deleted;
 
     //楼层id
     @TableField(value = "floor_id_")
