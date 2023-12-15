@@ -75,7 +75,7 @@ public class TabEquipTypeInfo extends BaseExtEntity<Long> {
 
     //状态
     @TableField(value = "DELETED_")
-    private Short deleted;
+    private Integer deleted;
 
 
     @Override

@@ -70,7 +70,7 @@ public class LogicalObject extends BaseExtEntity<String> {
 
     //有效状态(1-有效；0-无效)
     @TableField(value = "valid_")
-    private Short valid;
+    private Integer valid;
 
     //对象名称
     @TableField(value = "local_id_")
@@ -82,7 +82,7 @@ public class LogicalObject extends BaseExtEntity<String> {
 //
 //    //状态
 //    @TableField(value = "DELETED_")
-//    private Short deleted;
+//    private Integer deleted;
 
     //楼层id
     @TableField(value = "floor_id_")

@@ -74,7 +74,7 @@ public class AlarmDefine extends BaseExtEntity<String> {
     private Integer concern;
     //是否自定义
     @TableField(value = "USER_DEFINED_")
-    private Short userDefined;
+    private Integer userDefined;
     //创建用户
     @TableField(value = "CREATE_USER_")
     private String createUser;
