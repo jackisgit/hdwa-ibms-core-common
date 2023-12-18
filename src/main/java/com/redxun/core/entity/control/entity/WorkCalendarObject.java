@@ -56,7 +56,7 @@ public class WorkCalendarObject implements Serializable {
 
     //状态
     @TableField(value = "DELETED_")
-    private Short deleted;
+    private Integer deleted;
 
     //对象ID
     @TableField(value = "OBJECT_ID_")

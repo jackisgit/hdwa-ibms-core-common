@@ -63,13 +63,13 @@ public class AlarmItemProject extends BaseExtEntity<String> {
     private String level;
     //是否重点关注
     @TableField(value = "CONCERN_")
-    private Short concern;
+    private Integer concern;
     //屏蔽状态（1：不屏蔽，0：屏蔽）
     @TableField(value = "OPEN_")
-    private Short open;
+    private Integer open;
     //是否自定义
     @TableField(value = "USER_DEFINED_")
-    private Short userDefined;
+    private Integer userDefined;
     //备注
     @TableField(value = "REMARK_")
     private String remark;

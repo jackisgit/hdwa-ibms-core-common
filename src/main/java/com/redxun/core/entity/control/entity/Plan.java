@@ -85,7 +85,7 @@ public class Plan extends BaseExtEntity<String> {
 
     //状态
     @TableField(value = "DELETED_")
-    private Short deleted;
+    private Integer deleted;
 
 
     @Override

@@ -113,7 +113,7 @@ public class PlanDetail extends BaseExtEntity<String> {
 
     //状态
     @TableField(value = "DELETED_")
-    private Short deleted;
+    private Integer deleted;
 
     /**
      * 具体时间：yyyyMMddHHmmss(时分秒)

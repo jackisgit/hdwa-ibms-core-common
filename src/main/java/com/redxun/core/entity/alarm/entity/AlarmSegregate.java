@@ -66,7 +66,7 @@ public class AlarmSegregate extends BaseExtEntity<String> {
     private String remark;
     //0-未生效，1-生效中
     @TableField(value = "VALID_")
-    private Short valid;
+    private Integer valid;
     //公司ID
 //    @TableField(value = "COMPANY_ID_")
 //    private String companyId;
