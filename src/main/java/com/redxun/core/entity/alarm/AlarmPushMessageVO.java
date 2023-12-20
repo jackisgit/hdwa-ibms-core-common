@@ -25,7 +25,7 @@ public class AlarmPushMessageVO {
     private String msgType = "ALARMDEF";
 
     @ApiModelProperty(notes = "文档版本 必填")
-    private String version = "v1.0";
+    private String version = "v2.0";
 
     @ApiModelProperty(notes = "数据批次号")
     private Integer batchNo;
