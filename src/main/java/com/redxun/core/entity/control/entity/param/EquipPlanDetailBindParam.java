@@ -34,6 +34,7 @@ public class EquipPlanDetailBindParam extends BaseParam {
     @Data
     public static class BindParam {
         private String secondLogicalId;
+        private String equipId;
         private String planDetailId;
         private Integer pointAction;
     }
