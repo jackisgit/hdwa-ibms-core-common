@@ -12,7 +12,7 @@ import lombok.Data;
 public class AlarmRecordCountVO {
 
     @ApiModelProperty(value = "历史报警总数")
-    private Long historyCount;
+    private Integer historyCount;
 
     @ApiModelProperty(value = "未处理的统计项")
     private Integer untreatedCount;
