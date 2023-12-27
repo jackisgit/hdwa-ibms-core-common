@@ -1,10 +1,12 @@
 package com.redxun.core.entity.alarm.request;
 
+import com.baomidou.mybatisplus.core.metadata.OrderItem;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 import javax.validation.constraints.NotBlank;
+import java.util.List;
 
 @ApiModel(value = "报警记录分页dto")
 @Data
@@ -78,5 +80,11 @@ public class AlarmRecordCountReqVO {
      */
     @ApiModelProperty(value = "运行报警0 设备报警1")
     private Integer classStatus;
+
+    /**
+     * 排序规则
+     */
+    @ApiModelProperty(value = "排序规则")
+    private List<OrderItem> orders;
 
 }

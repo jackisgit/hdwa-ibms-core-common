@@ -12,14 +12,14 @@ import lombok.Data;
 public class AlarmRecordCountLevelVO {
 
     @ApiModelProperty(value = "历史报警总数")
-    private Long historyCount;
+    private Integer historyCount = 0;
 
     @ApiModelProperty(value = "严重报警的统计项")
-    private Integer severeCount;
+    private Integer severeCount = 0;
 
     @ApiModelProperty(value = "严重报警的统计项")
-    private Integer heavierCount;
+    private Integer heavierCount = 0;
 
     @ApiModelProperty(value = "严重报警的统计项")
-    private Integer slightCount;
+    private Integer slightCount = 0;
 }
