@@ -52,6 +52,9 @@ public class CustomCalendarDateParam extends BaseParam {
         @ApiModelProperty(value = "规则时间[HHmmss]", required = true)
         private String workTime;
 
+        @ApiModelProperty(value = "0-非自定义；1-自定义，默认0", required = true)
+        private String customFlag;
+
     }
 
 }
