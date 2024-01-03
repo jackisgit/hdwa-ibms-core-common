@@ -57,6 +57,11 @@ public class SystemTab extends BaseExtEntity<Integer> {
     @TableField(value = "NAME_")
     private String name;
 
+    //设备类型
+    @TableField(value = "CLASS_CODE_")
+    private String classCode;
+
+
     //手否手动显示
     @TableField(value = "IS_MANUAL_")
     private Integer isManual;

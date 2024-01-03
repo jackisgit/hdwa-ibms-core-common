@@ -33,7 +33,7 @@ public class WorkCalendarRule implements BaseEntity<String> {
     }
 
     //规则ID
-    @TableId(value = "ID_", type = IdType.INPUT)
+    @TableId(value = "ID_", type = IdType.ASSIGN_UUID)
     private String id;
 
     //工作历ID
