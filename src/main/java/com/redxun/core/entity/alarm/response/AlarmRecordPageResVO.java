@@ -91,11 +91,6 @@ public class AlarmRecordPageResVO {
     @ApiModelProperty(value = "报警状态")
     private Integer state;
 
-    @ApiModelProperty(value = "报警状态名称")
-    public String getStateName() {
-        return AlarmStateEnum.getAlarmStateDesc(state);
-    }
-
     /**
      * 触发条件
      */
@@ -212,6 +207,11 @@ public class AlarmRecordPageResVO {
      * 报警区分
      */
     private Integer classStatus;
+
+    /**
+     * 报警区分 名称
+     */
+    private String classStatusName;
 
     private String buildId;
 
