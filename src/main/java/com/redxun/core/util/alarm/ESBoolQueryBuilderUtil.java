@@ -58,7 +58,6 @@ public class ESBoolQueryBuilderUtil {
         if (alarmInfoCountReqVO.getClassStatus() != null) {
             queryCondition.must(QueryBuilders.termQuery("classStatus", alarmInfoCountReqVO.getClassStatus()));
         }
-
         return queryCondition;
     }
 
@@ -195,6 +194,9 @@ public class ESBoolQueryBuilderUtil {
         }
         if (alarmInfoPageReqVO.getIbmsSceneCode() != null) {
             queryCondition.must(QueryBuilders.termQuery("ibmsSceneCode", alarmInfoPageReqVO.getIbmsSceneCode()));
+        }
+        if (alarmInfoPageReqVO.getTreatMethod() != null) {
+            queryCondition.must(QueryBuilders.termQuery("treatMethod", alarmInfoPageReqVO.getClassStatus()));
         }
 
         return queryCondition;
