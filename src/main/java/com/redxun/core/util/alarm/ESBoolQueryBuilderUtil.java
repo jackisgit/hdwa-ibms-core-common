@@ -196,7 +196,7 @@ public class ESBoolQueryBuilderUtil {
             queryCondition.must(QueryBuilders.termQuery("ibmsSceneCode", alarmInfoPageReqVO.getIbmsSceneCode()));
         }
         if (alarmInfoPageReqVO.getTreatMethod() != null) {
-            queryCondition.must(QueryBuilders.termQuery("treatMethod", alarmInfoPageReqVO.getClassStatus()));
+            queryCondition.must(QueryBuilders.termQuery("treatMethod", alarmInfoPageReqVO.getTreatMethod()));
         }
 
         return queryCondition;
