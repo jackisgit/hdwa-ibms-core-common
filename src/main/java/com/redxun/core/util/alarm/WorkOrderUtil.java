@@ -535,7 +535,7 @@ public class WorkOrderUtil {
         AlarmOrderConfig workerOrderConfig = this.lambdaQueryWrapperUtil.queryWorkOrderTypeByProject(alarmOrderConfigService, projectId);
         if (workerOrderConfig == null || !WorkOrderTypeEnum.FM.getType().equals(workerOrderConfig.getWorkerOrderType())
                 || StrUtil.isBlank(workerOrderConfig.getBaseUrl())) {
-            log.error("没有配置标准工单的地址:groupCode:{},projectId:{}", groupCode, projectId);
+            log.warn("没有配置标准工单的地址:groupCode:{},projectId:{}", groupCode, projectId);
             return res;
         }
         String queryUrl = workerOrderConfig.getBaseUrl() + FmAlarmToWorkOrderConstant.QUERY_ALL_WORK_ORDER_TYPE_LIST;
