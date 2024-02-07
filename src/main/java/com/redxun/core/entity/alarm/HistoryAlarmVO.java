@@ -187,7 +187,11 @@ public class HistoryAlarmVO implements Serializable {
     @ApiModelProperty(value = "处理方式")
     @Field(type = FieldType.Integer)
     private Integer treatMode;
-    
+
+    @ApiModelProperty(value = "处理方 1：自恢复 2：慧云处理 3：工单处理")
+    @Field(type = FieldType.Integer)
+    private Integer treatMethod;
+
     @Field(type = FieldType.Keyword)
     private String treatModeName;
     
