@@ -2,10 +2,10 @@ package com.redxun.core.feign;
 
 import com.alibaba.fastjson.JSONArray;
 import com.redxun.core.entity.DmpInParam;
+import com.redxun.core.entity.DmpResult;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-import com.redxun.core.entity.DmpResult;
 
 /**
  * @author abao
@@ -208,5 +208,17 @@ public interface DmpFeignClient {
      */
     @PostMapping("/objectData/listLightingCircuitByTypeFeign")
     DmpResult<JSONArray> listLightingCircuitByTypeFeign(@RequestBody DmpInParam param);
+
+
+    /**
+     * 根据名称模糊查询设备数据
+     *
+     * @param param DmpInParam
+     * @return DmpResult
+     * @参数说明 <p>"projectId"：必传</p>
+     * <p>"localName"：必传</p>
+     */
+    @PostMapping("/objectData/listObjectDataByNameFeign")
+    DmpResult<JSONArray> listObjectDataByNameFeign(@RequestBody DmpInParam param);
 
 }
