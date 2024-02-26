@@ -14,7 +14,6 @@ package com.redxun.core.entity.alarm.entity;
 
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
-import com.alibaba.fastjson.annotation.JSONField;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
@@ -168,7 +167,9 @@ public class AlarmInfo extends BaseExtEntity<String> {
     //公司ID
 //    @TableField(value = "COMPANY_ID_")
 //    private String companyId;
-
+    //业务单位
+    @TableField(value = "BUSINESS_UNIT_")
+    private String businessUnit;
     @TableField(exist = false)
     private String orderSource; // 工单来源
 
