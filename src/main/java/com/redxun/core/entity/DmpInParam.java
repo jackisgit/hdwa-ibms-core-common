@@ -64,4 +64,10 @@ public class DmpInParam {
      */
     private String relCode;
 
+
+    /**
+     * localName
+     */
+    private String localName;
+
 }

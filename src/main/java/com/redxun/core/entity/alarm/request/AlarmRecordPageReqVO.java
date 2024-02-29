@@ -112,4 +112,11 @@ public class AlarmRecordPageReqVO extends Page<AlarmInfo> {
      * 报警对象类code-中台的对象类code
      */
     private String classCode;
+
+    /**
+     * 处理方法
+     */
+    @ApiModelProperty(value = "处理方法")
+    private Integer treatMethod;
+
 }

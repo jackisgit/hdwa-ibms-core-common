@@ -3,14 +3,12 @@ package com.redxun.core.entity.alarm.response;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import com.redxun.core.constant.alarm.AlarmStateEnum;
 import com.redxun.core.entity.alarm.ConditionVO;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 import java.time.LocalDateTime;
 import java.util.Date;
-import java.util.List;
 
 @Data
 public class AlarmRecordPageResVO {
@@ -90,11 +88,6 @@ public class AlarmRecordPageResVO {
      */
     @ApiModelProperty(value = "报警状态")
     private Integer state;
-
-    @ApiModelProperty(value = "报警状态名称")
-    public String getStateName() {
-        return AlarmStateEnum.getAlarmStateDesc(state);
-    }
 
     /**
      * 触发条件
@@ -213,6 +206,11 @@ public class AlarmRecordPageResVO {
      */
     private Integer classStatus;
 
+    /**
+     * 报警区分 名称
+     */
+    private String classStatusName;
+
     private String buildId;
 
     private String buildName;
@@ -289,4 +287,9 @@ public class AlarmRecordPageResVO {
     private String groupCode;
 
     private JSONArray associatedCamera;
+
+    /**
+     * 处理方法 1：自恢复 2：慧云处理 3：工单处理
+     */
+    private String treatMethodName;
 }
