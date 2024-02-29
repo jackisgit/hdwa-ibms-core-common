@@ -48,6 +48,10 @@ public class WorkCalendarRule implements BaseEntity<String> {
     @TableField(value = "DICT_TYPE_")
     private String dictType;
 
+    //日期类型
+    @TableField(value = "DATE_TYPE_")
+    private String dateType;
+
     //字典数据的code
     @TableField(value = "DICT_CODE_")
     private String dictCode;
