@@ -25,8 +25,11 @@ public class GroupProjectParam {
     @ApiModelProperty(value = "产品模块编码")
     private String sceneCode;
 
-    @ApiModelProperty(value = "设备类型编码")
+    @ApiModelProperty(value = "ibms类型编码")
     private String classCode;
+
+    @ApiModelProperty(value = "设备类型编码")
+    private String classAbbrCode;
 
     //类型 设备：equipment  系统：system
     private String objType;
