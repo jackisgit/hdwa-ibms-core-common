@@ -34,7 +34,7 @@ public class TabEquipTypeInfo extends BaseExtEntity<Long> {
     }
 
     //设备类型关联信息点表唯一标识
-    @TableId(value = "ID_", type = IdType.INPUT)
+    @TableId(value = "ID_", type = IdType.AUTO)
     private Long id;
 
     //集团编码

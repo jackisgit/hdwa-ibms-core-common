@@ -4,7 +4,9 @@ import cn.hutool.core.util.StrUtil;
 
 public enum ProjectModule {
 
-    lzqk("冷源系统"),
+    lyxt1("冷源系统"),
+    lyxt2("冷源系统"),
+    lyxt3("冷源系统"),
     ktmd("空调末端"),
     jsxt("给水系统"),
     psxt("排水系统"),
@@ -28,7 +30,6 @@ public enum ProjectModule {
     bjyy("背景音乐"),
     zwy("植物园"),
     fkgl("访客管理"),
-    lzbh("冷源百货"),
     general("通用"),
     shop("开闭店自检"),
     alarmdefinition("报警定义"),
