@@ -62,7 +62,7 @@ public class LambdaQueryWrapperUtil {
                         .like(AlarmDefine::getLocalName, alarmConfigPageReqVO.getNameOrCode())
                         .or()
                         .like(AlarmDefine::getLocalId, alarmConfigPageReqVO.getNameOrCode()))
-                .orderByAsc(AlarmDefine::getOpen);
+                .orderByAsc(AlarmDefine::getLocalId);
 
         return queryCondition;
     }
