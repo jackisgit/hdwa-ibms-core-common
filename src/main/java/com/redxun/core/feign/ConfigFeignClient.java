@@ -52,6 +52,16 @@ public interface ConfigFeignClient {
     /**
      * @param
      * @return java.util.HashMap<java.lang.String, java.lang.String>
+     * @Description:返回机电项目projectId 与 工程信息化plazaId对应关系 map结构
+     * @author hjb
+     * @date 2024/6/5
+     */
+    @GetMapping("/config/core/projectRelation/getProjectToPlazaMap")
+    Map<String, String> getProjectToPlazaMap();
+
+    /**
+     * @param
+     * @return java.util.HashMap<java.lang.String, java.lang.String>
      * @Description:根据机电项目项目projectId查询单个广场与万达wdProjectid对应关系 map结构
      * @author cgd
      * @date 2023/9/4 8:34 PM
