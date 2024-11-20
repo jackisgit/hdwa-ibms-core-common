@@ -6,7 +6,7 @@
     <parent>
         <groupId>com.redxun</groupId>
         <artifactId>jpaas-ibms</artifactId>
-        <version>6.7.0-SNAPSHOT</version>
+        <version>6.7.1-SNAPSHOT</version>
     </parent>
 
 <!--    <parent>-->
@@ -28,7 +28,7 @@
         <dependency>
             <groupId>com.redxun</groupId>
             <artifactId>jpaas-share</artifactId>
-            <version>6.7.0-SNAPSHOT</version>
+            <version>6.7.1-SNAPSHOT</version>
         </dependency>
 
         <dependency>
