@@ -32,7 +32,7 @@ public class KafkaXinkeProducer {
             @Override
             public void onFailure(Throwable throwable) {
                 //发送失败的处理
-                log.info(topic + " - kafka发送消息失败：" + throwable.getMessage());
+                log.info(topic + " - xinkeKafka发送消息失败：" + throwable.getMessage());
             }
         });
     }
