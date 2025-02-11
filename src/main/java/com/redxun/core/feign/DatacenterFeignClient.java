@@ -24,15 +24,6 @@ public interface DatacenterFeignClient {
     @PostMapping("/monitor/device/findPointValueListFeign")
     List<ProjectPointDto> findDevicePointListFeign(@Valid @RequestBody ProjectDeviceDto projectDeviceDto);
 
-    /**
-     * @Description:查询设备点位的实时数据 influxDB
-     * @param projectDeviceDto
-     * @return
-     */
-    @PostMapping("/monitor/device/findPointValueListFeignInfluxDB")
-    List<ProjectPointDto> findPointValueListFeignInfluxDB(@Valid @RequestBody ProjectDeviceDto projectDeviceDto);
-
-
 
 //    /**
 //     * @param
