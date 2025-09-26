@@ -1,8 +1,10 @@
 package com.redxun.core.feign;
 
+import com.redxun.common.base.entity.JsonResult;
 import com.redxun.core.entity.ProjectDeviceDto;
 import com.redxun.core.entity.ProjectPointDto;
 import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
@@ -24,7 +26,13 @@ public interface DatacenterFeignClient {
     @PostMapping("/monitor/device/findPointValueListFeign")
     List<ProjectPointDto> findDevicePointListFeign(@Valid @RequestBody ProjectDeviceDto projectDeviceDto);
 
-
+    /**
+     * 查询停车时段配置
+     *
+     * @return
+     */
+    @GetMapping("/monitor/core/park/queryParkTimeConfigList")
+    JsonResult queryParkTimeConfigList();
 //    /**
 //     * @param
 //     * @return java.util.HashMap<java.lang.String, java.lang.String>
