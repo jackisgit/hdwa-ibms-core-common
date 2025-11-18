@@ -60,6 +60,12 @@ public class SeasonCalendar extends BaseExtEntity<String> {
     @TableField(value = "PROJECT_ID_")
     private String projectId;
 
+    /***
+     * 所属季节ID（关联 w_seasons）
+     */
+    @TableField(value = "SEASON_ID_")
+    private String seasonId;
+
 
     @Override
     public String getPkId() {
