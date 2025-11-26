@@ -36,6 +36,11 @@ public class ConfigSysModuleDto {
     //所属系统ID
     private String sysId;
 
+    /**
+     * 绑定的报警类型数量
+     */
+    private Integer alarmItemCount;
+
     private List<ConfigSysModuleDto> children;
 }
 
