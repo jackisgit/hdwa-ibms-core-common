@@ -146,6 +146,9 @@ public class ESBoolQueryBuilderUtil {
         } else if (StrUtil.isNotBlank(alarmInfoPageReqVO.getEndTime())) {
             queryCondition.must(QueryBuilders.rangeQuery("triggerTime").lte(alarmInfoPageReqVO.getEndTime()));
         }
+        if (StrUtil.isNotBlank(alarmInfoPageReqVO.getQueryId())) {
+            queryCondition.must(QueryBuilders.termQuery("queryId", alarmInfoPageReqVO.getQueryId()));
+        }
         if (StrUtil.isNotBlank(alarmInfoPageReqVO.getKeyWord())) {
             BoolQueryBuilder queryBuilder = ESBoolQueryBuilderUtil.getShouldBoolQueryBuilder(null, alarmInfoPageReqVO.getKeyWord());
             queryCondition.must(queryBuilder);
