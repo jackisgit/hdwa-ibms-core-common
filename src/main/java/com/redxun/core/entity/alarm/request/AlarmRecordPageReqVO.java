@@ -17,6 +17,9 @@ import javax.validation.constraints.NotBlank;
 @ApiModel(value = "报警记录分页vo")
 public class AlarmRecordPageReqVO extends Page<AlarmInfo> {
 
+    @ApiModelProperty(value = "queryId")
+    private String queryId;
+
     /** 项目id */
     @ApiModelProperty(value = "项目id",required = true)
     @NotBlank(message = "projectId不能为空")
