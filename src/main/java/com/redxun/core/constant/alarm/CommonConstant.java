@@ -60,6 +60,12 @@ public interface CommonConstant {
 
     String LOCAL_NAME = "localName";
 
+    String SN = "SN";
+
+    String sn = "sn";
+
+    String SORT_2 = "sort2";
+
     int OP_CODE_TYPE_10 = 10;
 
     int OP_CODE_TYPE_13 = 13;
@@ -81,6 +87,8 @@ public interface CommonConstant {
     int OP_CODE_TYPE_8 = 8;
 
     String BELONG_SPACE = "所在空间";
+
+    String FLOOR = "floor";
 
     String FLOOR_ID = "floorId";
 
@@ -161,6 +169,8 @@ public interface CommonConstant {
     String CRITERIA = "criteria";
 
     String CLASS_CODE = "classCode";
+
+    String ALIAS_NAME = "aliasName";
 
     String CLASS_CODE_DESC = "类型编码";
 
