@@ -182,11 +182,15 @@ public class AlarmInfo extends BaseExtEntity<String> {
     @TableField(exist = false)
     private JSONObject selfRecovery;
 
-    /** 7日内累计自恢复数量（包含历史的），仅自恢复状态下返回 */
+    /**
+     * 7日内累计自恢复数量（包含历史的），仅自恢复状态下返回
+     */
     @TableField(exist = false)
     private Long alarmCount;
 
-    /** 此报警记录对应的工单详情 */
+    /**
+     * 此报警记录对应的工单详情
+     */
     @TableField(exist = false)
     private JSONArray orderList;
 
@@ -215,7 +219,9 @@ public class AlarmInfo extends BaseExtEntity<String> {
     @TableField(exist = false)
     private String tableName;
 
-    /** 统计数量 */
+    /**
+     * 统计数量
+     */
     @TableField(exist = false)
     private Integer num;
 
@@ -236,6 +242,25 @@ public class AlarmInfo extends BaseExtEntity<String> {
 
     @TableField(exist = false)
     private String orderType; // 工单类型ID
+
+    /**
+     * 产品模块名称
+     */
+    @TableField(exist = false)
+    private String sceneName;
+
+    /**
+     * 设备类型名称
+     */
+    @TableField(exist = false)
+    private String className;
+
+    /**
+     * 所属系统名称
+     */
+    @TableField(exist = false)
+    private String systemName;
+
 
     @Override
     public String getPkId() {
